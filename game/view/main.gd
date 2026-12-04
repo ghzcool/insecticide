@@ -764,6 +764,9 @@ func _handle_click(cell: Vector2i) -> void:
 	if u.is_empty() or u.team != "player":
 		return
 	var target := state.unit_at(cell)
+	if target != "" and state.units[target].get("dying", false):
+		if pending == "" or state.units[target].get("team", "") == "enemy":
+			target = ""
 
 	if state.grid.props.has(cell) and str(state.grid.props[cell]).begins_with("loot_"):
 		_open_crate(cell)
@@ -823,6 +826,11 @@ func _handle_click(cell: Vector2i) -> void:
 		if pending == "primary":
 			if state.can_attack(u.id, target, "primary"):
 				state.attack(u.id, target, "primary")
+				pending = ""
+				_settle_turn()
+				hud.refresh()
+				_refresh_highlights()
+			elif state.can_shoot_again(u.id) and not state.shoot_again(u.id, target).is_empty():
 				pending = ""
 				_settle_turn()
 				hud.refresh()
@@ -1166,6 +1174,30 @@ func _selftest() -> void:
 				dice_ok = true
 		print("SELFTEST dice_log=%s" % ["ok" if dice_ok else "fail"])
 
+	var again_ok := true
+	var alive2 := state.alive_units("enemy")
+	if not alive2.is_empty():
+		var medic: Dictionary = state.units["medic"]
+		state.current = state.order.find("medic")
+		state.begin_turn()
+		medic.primary_used = true
+		medic.secondary_used = false
+		medic.move_left = 0
+		var eid2: String = alive2[0]
+		var ecell2: Vector2i = state.units[eid2].cell
+		var spot2 := ecell2
+		for n in state.grid.neighbors(ecell2):
+			if state.unit_at(n, false) == "":
+				spot2 = n
+				break
+		medic.cell = spot2
+		world.place_unit("medic", spot2)
+		pending = "primary"
+		_handle_click(ecell2)
+		again_ok = bool(medic.secondary_used)
+		pending = ""
+	print("SELFTEST second_shot=%s" % ["ok" if again_ok else "fail"])
+
 	var save_ok := _selftest_save()
 	print("SELFTEST save=%s" % ["ok" if save_ok else "fail"])
 
@@ -1178,7 +1210,7 @@ func _selftest() -> void:
 	var result_ok := await _selftest_result()
 	print("SELFTEST result=%s" % ["ok" if result_ok else "fail"])
 
-	_quit(0 if moved and attack_ok and save_ok and editor_ok and result_ok and assign_ok else 2)
+	_quit(0 if moved and attack_ok and again_ok and save_ok and editor_ok and result_ok and assign_ok else 2)
 
 
 func _selftest_editor() -> bool:

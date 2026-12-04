@@ -37,7 +37,7 @@ GLB-заглушка: дизайнер открывает её, заменяет
 
 ```powershell
 .\run_game.bat            # игра
-.\run_tests.bat           # 370 проверок логики
+.\run_tests.bat           # 376 проверок логики
 ```
 
 Управление: ЛКМ — идти/атаковать, клик по союзнику — переключиться, 1/2 — режимы, C — присед, D — рывок, O — подготовка, I — инвентарь, Пробел — конец хода, Esc/☰ — пауза, F2 — редактор.
@@ -72,7 +72,7 @@ out/     скриншоты и логи
 ## Проверки
 
 ```powershell
-.\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd   # 370 checks
+.\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd   # 376 checks
 .\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd -- --only=activation   # только затронутые
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --selftest            # UI
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest            # ходы врагов

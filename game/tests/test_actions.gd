@@ -446,3 +446,25 @@ func run(t) -> void:
 	}
 	var s34 := SimState.from_map(def34, db33.units, db33.enemies, db33.weapons, db33.attacks)
 	t.eq(s34.phase, "combat", "победа только когда на выходе все живые")
+
+	t.begin("actions/corpse_walkable")
+	var s35 := _state([3, 1])
+	var e35: Dictionary = s35.units["enemy_0"]
+	e35.dying = true
+	e35.hp = 0
+	var p35: Dictionary = s35.current_unit()
+	t.eq(s35.can_move(p35.id, Vector2i(3, 1)), true, "Ð½Ð° ÐºÐ»ÐµÑ‚ÐºÑƒ Ñ Ñ‚Ñ€ÑƒÐ¿Ð¾Ð¼ Ð¼Ð¾Ð¶Ð½Ð¾ Ð²ÑÑ‚Ð°Ñ‚ÑŒ")
+	var living35 := _state([3, 1])
+	t.eq(living35.can_move(living35.current_unit().id, Vector2i(3, 1)), false, "Ð¶Ð¸Ð²Ð¾Ð¹ Ð²Ñ€Ð°Ð³ ÐºÐ»ÐµÑ‚ÐºÑƒ Ð½Ðµ Ð¾ÑÐ²Ð¾Ð±Ð¾Ð¶Ð´Ð°ÐµÑ‚")
+	var moved35 := s35.move_unit(p35.id, Vector2i(3, 1))
+	t.eq(moved35, true, "Ð¿ÐµÑ€ÐµÑ…Ð¾Ð´ Ð½Ð° Ñ‚Ñ€ÑƒÐ¿ Ð²Ñ‹Ð¿Ð¾Ð»Ð½ÑÐµÑ‚ÑÑ")
+	t.eq(s35.units[p35.id].cell, Vector2i(3, 1), "Ð±Ð¾ÐµÑ† ÑÑ‚Ð¾Ð¸Ñ‚ Ð½Ð° ÐºÐ»ÐµÑ‚ÐºÐµ Ñ‚Ñ€ÑƒÐ¿Ð°")
+
+	t.begin("actions/corpse_stack")
+	var s36 := _state([3, 1])
+	s36.units["enemy_0"].dying = true
+	s36.units["enemy_0"].hp = 0
+	var p36: Dictionary = s36.current_unit()
+	p36.cell = Vector2i(3, 1)
+	t.eq(s36.unit_at(Vector2i(3, 1)), p36.id, "живой юнит приоритетнее трупа на клетке")
+	t.eq(s36.unit_at(Vector2i(3, 1), false), p36.id, "без учёта трупов находится живой")

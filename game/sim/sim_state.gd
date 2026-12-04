@@ -382,14 +382,15 @@ func current_unit() -> Dictionary:
 
 
 func unit_at(cell: Vector2i, include_dying: bool = true) -> String:
+	var dead := ""
 	for id in units:
 		var u: Dictionary = units[id]
 		if u.cell != cell:
 			continue
-		if not include_dying and u.dying:
-			continue
-		return id
-	return ""
+		if not u.get("dying", false):
+			return id
+		dead = id
+	return dead if include_dying else ""
 
 
 func alive_units(team: String = "") -> Array[String]:
@@ -627,7 +628,7 @@ func can_move(unit_id: String, target: Vector2i) -> bool:
 		return false
 	if u.id != current_unit().get("id", ""):
 		return false
-	if unit_at(target) != "":
+	if unit_at(target, false) != "":
 		return false
 	if not grid.is_walkable(target):
 		return false
@@ -989,7 +990,7 @@ func run_enemy_turn(auto_end: bool = true) -> void:
 			break
 	if move_path.size() > 1:
 		var steps := mini(move_path.size() - 1, int(e.move))
-		while steps > 0 and unit_at(move_path[steps]) != "":
+		while steps > 0 and unit_at(move_path[steps], false) != "":
 			steps -= 1
 		if steps > 0:
 			e.cell = move_path[steps]
