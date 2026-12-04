@@ -20,6 +20,7 @@
 | Меню/настройки/механики | готово | скриншоты ui_* |
 | Сохранение/загрузка | готово | `--selftest save` |
 | Кампания | реализовано | код + запуск, полный проход не отыгран |
+| 3D-модели | готово | 32 GLB-слота с заглушками, авто-подхват из `assets/models`, витрина `models_preview.tscn`; хуки анимаций `idle/walk/attack/death` ждут клипов |
 
 ## Как проверять
 
@@ -27,6 +28,7 @@
 .\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd   # 365 checks
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --selftest
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest
+.\tools\godot\godot_console.exe --path game res://view/models_preview.tscn   # витрина 3D
 ```
 
 CI (`.github/workflows/tests.yml`) на каждый push проверяет данные валидатором и прогоняет `run_tests.gd` на Linux-сборке Godot 4.7.2.

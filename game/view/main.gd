@@ -65,7 +65,7 @@ func _connect_ui() -> void:
 		_toggle_editor())
 	ui.settings_pressed.connect(func(): ui.show_settings("menu"))
 	ui.mechanics_pressed.connect(func(): ui.show_mechanics())
-	ui.quit_pressed.connect(func(): get_tree().quit())
+	ui.quit_pressed.connect(func(): _quit())
 	ui.resume_pressed.connect(_resume)
 	ui.save_pressed.connect(_save_game)
 	ui.load_pressed.connect(_load_saved)
@@ -201,9 +201,18 @@ func _setup_audio() -> void:
 
 
 func _exit_tree() -> void:
+	_shutdown_audio()
+
+
+func _shutdown_audio() -> void:
 	if ambient != null:
 		ambient.stop()
 		ambient.stream = null
+
+
+func _quit(code: int = 0) -> void:
+	_shutdown_audio()
+	get_tree().quit(code)
 
 
 func _play(name: String, db: float = -6.0, pitch: float = 1.0) -> void:
@@ -336,6 +345,7 @@ func _on_unit_moved(unit_id: String, path: Array) -> void:
 
 
 func _on_attacked(attacker_id: String, target_id: String, result: Dictionary) -> void:
+	world.play_unit_anim(attacker_id, "attack")
 	if result.get("heal", false):
 		_play("heal", -8.0)
 		_float_text(target_id, "+%d" % (int(result.get("damage", 0)) * -1), Color("6fbf8f"))
@@ -937,14 +947,14 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(path3)
 			print("shot -> ", path3)
-			get_tree().quit()
+			_quit()
 		elif a.begins_with("--shot="):
 			var path := a.substr(7)
 			await get_tree().process_frame
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(path)
 			print("shot -> ", path)
-			get_tree().quit()
+			_quit()
 		elif a.begins_with("--editor-shot="):
 			var path2 := a.substr(14)
 			_toggle_editor()
@@ -952,7 +962,7 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(path2)
 			print("shot -> ", path2)
-			get_tree().quit()
+			_quit()
 		elif a == "--selftest":
 			await _selftest()
 		elif a.begins_with("--inv-shot="):
@@ -964,7 +974,7 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(ip)
 			print("shot -> ", ip)
-			get_tree().quit()
+			_quit()
 		elif a.begins_with("--attack-shot="):
 			var ap := a.substr(14)
 			for i in 6:
@@ -988,7 +998,7 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(ap)
 			print("shot -> ", ap)
-			get_tree().quit()
+			_quit()
 		elif a.begins_with("--crate-shot="):
 			var cp := a.substr(13)
 			for i in 6:
@@ -1010,7 +1020,7 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(cp)
 			print("shot -> ", cp)
-			get_tree().quit()
+			_quit()
 		elif a == "--turntest" or a.begins_with("--turntest="):
 			var test_map := ""
 			if a.begins_with("--turntest="):
@@ -1055,7 +1065,7 @@ func _maybe_screenshot() -> void:
 				map_id, moved_total, idle, state.current_unit().get("team", "-")])
 			if state.attacked.is_connected(attack_cb):
 				state.attacked.disconnect(attack_cb)
-			get_tree().quit(0 if state.phase == "combat" else 2)
+			_quit(0 if state.phase == "combat" else 2)
 		elif a == "--cameratest":
 			await _cameratest()
 		elif a.begins_with("--hover-shot="):
@@ -1075,7 +1085,7 @@ func _maybe_screenshot() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png(hp)
 			print("shot -> ", hp)
-			get_tree().quit()
+			_quit()
 
 
 func _selftest() -> void:
@@ -1094,7 +1104,7 @@ func _selftest() -> void:
 			break
 	if target == Vector2i(-1, -1):
 		print("SELFTEST fail: нет достижимой клетки")
-		get_tree().quit(1)
+		_quit(1)
 		return
 
 	busy = false
@@ -1148,7 +1158,7 @@ func _selftest() -> void:
 	var result_ok := await _selftest_result()
 	print("SELFTEST result=%s" % ["ok" if result_ok else "fail"])
 
-	get_tree().quit(0 if moved and attack_ok and save_ok and editor_ok and result_ok and assign_ok else 2)
+	_quit(0 if moved and attack_ok and save_ok and editor_ok and result_ok and assign_ok else 2)
 
 
 func _selftest_editor() -> bool:
@@ -1248,4 +1258,4 @@ func _cameratest() -> void:
 	var focus_before := camera_focus
 	_pan_by_pixels(Vector2(120, 60))
 	print("CAMERA pan_delta=%.2f" % (camera_focus - focus_before).length())
-	get_tree().quit(0 if drift < 0.35 else 2)
+	_quit(0 if drift < 0.35 else 2)

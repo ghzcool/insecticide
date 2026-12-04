@@ -33,10 +33,14 @@ game/                 проект Godot
     hud.gd            интерфейс боя: карточка, слоты, инвентарь, ящик, карточка наведения
     app_ui.gd         меню, настройки, механики, выбор уровня, пауза
     editor.gd         редактор уровней
+    model_library.gd  загрузка GLB-моделей слотов + процедурные заглушки
+    models_preview.gd витрина всех 3D-слотов (сцена models_preview.tscn)
   tests/              run_tests.gd + test_*.gd (365 проверок)
   tools/
     sim_battle.gd     автопрогон боя (ИИ за игроков)
+    export_blockouts.gd  разовая генерация GLB-заглушек из примитивов
   assets/
+    models/<group>/<id>.glb  3D-модели слотов (единицы: units, enemies, props, walls)
     textures/*.png    плоские текстуры (полы, стены, ящики)
     audio/*.wav       сгенерированные звуки и эмбиент
     icons/*.png       иконки оружия/брони/предметов из Figma
@@ -87,6 +91,10 @@ Figma (настольный оригинал) → `data/*.json` → `docs/01-gdd
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --crate-shot=out/crate.png
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --ui-shot=menu:out/menu.png
 
+# витрина 3D-моделей и пересборка GLB-заглушек
+.\tools\godot\godot_console.exe --path game res://view/models_preview.tscn
+.\tools\godot\godot_console.exe --headless --path game --script res://tools/export_blockouts.gd
+
 # запуск для человека
 .\run_game.bat
 ```
@@ -119,6 +127,7 @@ Figma (настольный оригинал) → `data/*.json` → `docs/01-gdd
 - **Изменить баланс** — `data/tunables.json` (или экран «Механики», пишет в `user://tunables_override.json`).
 - **Новое оружие/враг** — правь `data/*.json`, затем копируй в `game/data/` и прогоняй `python tools/validate_data.py`.
 - **Новая иконка** — положи PNG в `game/assets/icons/<id>.png` (id совпадает с id оружия/брони/предмета), затем импорт.
+- **Новая 3D-модель** — положи GLB в `game/assets/models/<group>/<id>.glb` (см. `docs/03-art/3d-handoff.md`), прогони импорт; витрина — `res://view/models_preview.tscn`. Нет файла — используется процедурная заглушка.
 - **Проверка правила** — тест в `game/tests/test_*.gd`: класс `extends RefCounted`, метод `run(t)`, `t.eq/t.ok`.
 
 ## 7. Известные особенности и долги

@@ -163,10 +163,11 @@ func _build() -> void:
 	var panel := _panel()
 	panel.anchor_left = 0.0
 	panel.anchor_top = 0.0
+	panel.anchor_bottom = 1.0
 	panel.offset_left = 16
 	panel.offset_right = 332
 	panel.offset_top = 70
-	panel.offset_bottom = 850
+	panel.offset_bottom = -16
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(panel)
 
