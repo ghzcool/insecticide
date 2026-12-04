@@ -1,0 +1,17 @@
+# Godot import cache and generated files
+game/.godot/
+*.tmp
+
+# Portable engine (скачивается отдельно, см. README)
+tools/godot/
+
+# Прогоны, скриншоты и логи
+out/
+
+# Сгенерированные черновики арта
+art/gen/
+
+# ОС
+Thumbs.db
+Desktop.ini
+.DS_Store

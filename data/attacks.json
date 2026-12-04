@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "attacks": [
+    {
+      "id": "bite",
+      "name": "Bite",
+      "damage": "1d4",
+      "range": "melee",
+      "properties": ["melee"],
+      "needs_review": false
+    },
+    {
+      "id": "shoot_sting",
+      "name": "Shoot sting",
+      "damage": "1d6",
+      "range": "ranged",
+      "properties": ["distance_penalty"],
+      "needs_review": false
+    },
+    {
+      "id": "sting",
+      "name": "Sting",
+      "damage": "1d6",
+      "range": "melee",
+      "properties": ["melee"],
+      "needs_review": false
+    },
+    {
+      "id": "shoot_needle",
+      "name": "Shoot needle",
+      "damage": "1d6",
+      "range": "ranged",
+      "properties": [],
+      "needs_review": false,
+      "balance": "draft"
+    },
+    {
+      "id": "claw",
+      "name": "Claw",
+      "damage": "1d8",
+      "range": "melee",
+      "properties": ["melee"],
+      "needs_review": false
+    },
+    {
+      "id": "venom_shoot",
+      "name": "Venom shoot",
+      "damage": "2d6",
+      "range": "ranged",
+      "properties": ["distance_penalty"],
+      "needs_review": false
+    },
+    {
+      "id": "venom_bite",
+      "name": "Venom bite",
+      "damage": "2d6",
+      "range": "melee",
+      "properties": ["melee"],
+      "needs_review": false
+    },
+    {
+      "id": "bite_x2",
+      "name": "Bite X2",
+      "damage": "2d4",
+      "range": "melee",
+      "properties": ["melee", "multi_attack"],
+      "needs_review": false
+    },
+    {
+      "id": "claw_x2",
+      "name": "Claw X2",
+      "damage": "2d8",
+      "range": "melee",
+      "properties": ["melee", "multi_attack"],
+      "needs_review": false
+    },
+    {
+      "id": "spawn_enemy",
+      "name": "Spawn enemy",
+      "damage": null,
+      "range": "special",
+      "properties": ["spawn"],
+      "needs_review": false,
+      "balance": "draft",
+      "spawn_radius": 10
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": "officer",
+      "name": "Officer",
+      "hp": 10,
+      "armor": "officer_uniform",
+      "primary": "assault_rifle",
+      "secondary": "pistol",
+      "perk": { "stat": "move", "bonus": 1 },
+      "needs_review": false
+    },
+    {
+      "id": "medic",
+      "name": "Medic",
+      "hp": 10,
+      "armor": "light_armor",
+      "primary": "smg",
+      "secondary": "medical_kit",
+      "perk": { "stat": "heal", "bonus": 1 },
+      "needs_review": false
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy",
+      "hp": 10,
+      "armor": "light_armor",
+      "primary": "shotgun",
+      "secondary": "pistol",
+      "perk": { "stat": "armor", "bonus": 1 },
+      "needs_review": false
+    },
+    {
+      "id": "sniper",
+      "name": "Sniper",
+      "hp": 10,
+      "armor": "light_armor",
+      "primary": "sniper_rifle",
+      "secondary": "pistol",
+      "perk": { "stat": "damage", "bonus": 1 },
+      "needs_review": false
+    }
+  ]
+}

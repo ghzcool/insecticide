@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     font-family="Segoe UI, Arial, sans-serif" shape-rendering="geometricPrecision">
+  <title>INSECTICIDE — масштаб угрозы</title>
+  <desc>Шкала врагов в едином масштабе: человек 1.8 м = 400 px, мелкие насекомые 0.8–1.5 м
+        и босс богомол 3.5 м. Подписи HP, брони и движения.</desc>
+
+  <g id="bg">
+    <rect width="1600" height="1000" fill="#14181A"/>
+    <rect x="0" y="0" width="1600" height="8" fill="#4A5450" opacity="0.55"/>
+  </g>
+
+  <!-- МЕТРОВАЯ СЕТКА -->
+  <g id="meter-grid" stroke="#4A5450" stroke-width="1" stroke-dasharray="2 10" opacity="0.22">
+    <line x1="80" y1="233" x2="1180" y2="233"/>
+    <line x1="80" y1="455" x2="1180" y2="455"/>
+    <line x1="80" y1="678" x2="1180" y2="678"/>
+  </g>
+
+  <g id="header">
+    <text x="80" y="44" font-size="13" letter-spacing="3" fill="#8C8578">05 · ART DIRECTION · BOARD 05</text>
+    <text x="80" y="100" font-size="52" font-weight="700" letter-spacing="2" fill="#D6E4E0">МАСШТАБ УГРОЗЫ</text>
+    <text x="80" y="134" font-size="16" fill="#8C8578">Один масштаб и общая линия пола: человек 1.8 м = 400 px.</text>
+    <text x="1520" y="52" font-size="12" letter-spacing="2" fill="#8C8578" text-anchor="end">HP · БРОНЯ · ХОД</text>
+    <text x="1520" y="74" font-size="12" letter-spacing="2" fill="#F2A03D" text-anchor="end">FIGMA-CARDS / SOURCE-NOTES</text>
+    <text x="1520" y="98" font-size="11" letter-spacing="2" fill="#8C8578" opacity="0.55" text-anchor="end">05 / 05</text>
+  </g>
+
+  <!-- ПОЯСНЕНИЕ -->
+  <g id="scale-note">
+    <rect x="80" y="180" width="560" height="96" fill="#161B1A" stroke="#4A5450" stroke-width="1" opacity="0.9"/>
+    <text x="104" y="210" font-size="11" font-weight="700" letter-spacing="2.4" fill="#F2A03D">ОДИН МАСШТАБ</text>
+    <text x="104" y="238" font-size="13" fill="#8C8578">0.8 м таракан → 3.5 м богомол. Человек — линейка, не юнит.</text>
+    <text x="104" y="262" font-size="13" fill="#8C8578">Узнаваемость по контуру: усы, крылья, восемь ног, хват.</text>
+  </g>
+
+  <!-- ЛИНИЯ ПОЛА -->
+  <g id="ground">
+    <line x1="60" y1="900" x2="1540" y2="900" stroke="#4A5450" stroke-width="2"/>
+    <line x1="60" y1="904" x2="1540" y2="904" stroke="#161B1A" stroke-width="3" opacity="0.8"/>
+  </g>
+
+  <!-- УРОВЕНЬ ЧЕЛОВЕКА -->
+  <g id="human-level">
+    <line x1="96" y1="500" x2="1520" y2="500" stroke="#8C8578" stroke-width="1" stroke-dasharray="6 8" opacity="0.35"/>
+    <text x="96" y="492" font-size="10" letter-spacing="1.5" fill="#8C8578">1.8 М</text>
+  </g>
+
+  <!-- МАСШТАБНАЯ ЛИНЕЙКА -->
+  <g id="ruler">
+    <line x1="70" y1="122" x2="70" y2="900" stroke="#4A5450" stroke-width="1.5"/>
+    <g stroke="#4A5450" stroke-width="1.5">
+      <line x1="70" y1="900" x2="88" y2="900"/>
+      <line x1="70" y1="789" x2="82" y2="789"/>
+      <line x1="70" y1="678" x2="88" y2="678"/>
+      <line x1="70" y1="567" x2="82" y2="567"/>
+      <line x1="70" y1="455" x2="88" y2="455"/>
+      <line x1="70" y1="233" x2="88" y2="233"/>
+      <line x1="70" y1="122" x2="88" y2="122"/>
+    </g>
+    <g font-size="10" fill="#8C8578" text-anchor="end">
+      <text x="60" y="904">0</text>
+      <text x="60" y="682">1 м</text>
+      <text x="60" y="459">2 м</text>
+      <text x="60" y="237">3 м</text>
+      <text x="60" y="126">3.5 м</text>
+    </g>
+  </g>
+
+  <!-- ЧЕЛОВЕК -->
+  <g id="human" opacity="0.55">
+    <ellipse cx="210" cy="898" rx="72" ry="12" fill="#000000" opacity="0.5"/>
+    <g fill="#8C8578">
+      <path d="M188 524 Q188 498 210 498 Q232 498 232 524 L232 540 L188 540 Z"/>
+      <rect x="202" y="536" width="16" height="12"/>
+      <rect x="160" y="544" width="100" height="18" rx="6"/>
+      <polygon points="172,562 248,562 240,702 180,702"/>
+      <rect x="244" y="566" width="24" height="72" rx="5"/>
+      <rect x="156" y="560" width="16" height="92" rx="6"/>
+      <rect x="248" y="560" width="16" height="92" rx="6"/>
+      <rect x="152" y="642" width="20" height="20" rx="4"/>
+      <rect x="248" y="642" width="20" height="20" rx="4"/>
+      <rect x="186" y="696" width="24" height="180" rx="5"/>
+      <rect x="210" y="696" width="24" height="180" rx="5"/>
+      <rect x="180" y="874" width="32" height="22" rx="4"/>
+      <rect x="210" y="874" width="32" height="22" rx="4"/>
+    </g>
+    <line x1="160" y1="640" x2="272" y2="628" stroke="#8C8578" stroke-width="7" stroke-linecap="round"/>
+    <line x1="196" y1="646" x2="250" y2="638" stroke="#4A5450" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- ТАРАКАН -->
+  <g id="roach">
+    <ellipse cx="430" cy="894" rx="118" ry="12" fill="#000000" opacity="0.45"/>
+    <g stroke="#2E2320" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M372 826 L340 866 L318 888"/>
+      <path d="M400 840 L392 872 L380 894"/>
+      <path d="M436 845 L438 876 L436 896"/>
+      <path d="M360 792 L322 806 L292 828"/>
+      <path d="M392 776 L370 754 L344 740"/>
+      <path d="M470 782 L506 766 L534 748"/>
+    </g>
+    <ellipse cx="428" cy="800" rx="106" ry="48" transform="rotate(-6 428 800)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <ellipse cx="420" cy="792" rx="76" ry="28" transform="rotate(-6 420 792)" fill="#B07A3C" opacity="0.10"/>
+    <path d="M330 792 Q428 762 526 796" fill="none" stroke="#B07A3C" stroke-width="1.5" opacity="0.45"/>
+    <path d="M346 818 Q428 794 514 820" fill="none" stroke="#B07A3C" stroke-width="1" opacity="0.3"/>
+    <ellipse cx="530" cy="792" rx="30" ry="24" transform="rotate(-8 530 792)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <g stroke="#B07A3C" stroke-width="2.5" fill="none" opacity="0.85">
+      <path d="M546 776 Q576 742 606 724"/>
+      <path d="M552 792 Q592 786 626 770"/>
+    </g>
+    <circle cx="542" cy="798" r="3.5" fill="#F2A03D"/>
+    <circle cx="538" cy="786" r="3.5" fill="#F2A03D"/>
+  </g>
+
+  <!-- МУРАВЕЙ -->
+  <g id="ant">
+    <ellipse cx="620" cy="894" rx="82" ry="10" fill="#000000" opacity="0.45"/>
+    <g stroke="#2E2320" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M626 806 L600 846 L586 890"/>
+      <path d="M640 806 L632 850 L622 892"/>
+      <path d="M652 800 L674 846 L684 890"/>
+      <path d="M616 790 L588 794 L562 812"/>
+      <path d="M654 786 L682 774 L704 760"/>
+    </g>
+    <ellipse cx="580" cy="832" rx="54" ry="40" transform="rotate(-12 580 832)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M534 826 Q580 806 624 828" fill="none" stroke="#B07A3C" stroke-width="1.5" opacity="0.45"/>
+    <ellipse cx="648" cy="806" rx="36" ry="30" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <ellipse cx="700" cy="776" rx="32" ry="28" transform="rotate(10 700 776)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M724 766 L744 758 M726 786 L746 792" stroke="#B07A3C" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <g stroke="#B07A3C" stroke-width="2.5" fill="none" opacity="0.85">
+      <path d="M712 754 Q736 716 730 684"/>
+      <path d="M722 764 Q752 736 762 706"/>
+    </g>
+    <circle cx="712" cy="772" r="3" fill="#F2A03D"/>
+    <circle cx="724" cy="780" r="3" fill="#F2A03D"/>
+  </g>
+
+  <!-- ОСА -->
+  <g id="wasp">
+    <ellipse cx="810" cy="894" rx="66" ry="10" fill="#000000" opacity="0.45"/>
+    <g fill="#D6E4E0" opacity="0.14" stroke="#D6E4E0" stroke-opacity="0.42" stroke-width="1.5">
+      <ellipse cx="796" cy="692" rx="18" ry="66" transform="rotate(-26 796 692)"/>
+      <ellipse cx="838" cy="698" rx="15" ry="58" transform="rotate(12 838 698)"/>
+    </g>
+    <g stroke="#2E2320" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M800 790 L778 844 L768 878"/>
+      <path d="M814 792 L812 848 L810 886"/>
+      <path d="M828 786 L846 838 L858 872"/>
+    </g>
+    <ellipse cx="772" cy="814" rx="32" ry="56" transform="rotate(34 772 814)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M744 790 Q760 814 752 842" fill="none" stroke="#B07A3C" stroke-width="3" opacity="0.5"/>
+    <path d="M760 776 Q776 802 768 832" fill="none" stroke="#B07A3C" stroke-width="3" opacity="0.35"/>
+    <path d="M742 856 L726 878 L750 868 Z" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <ellipse cx="814" cy="760" rx="32" ry="34" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <circle cx="842" cy="730" r="23" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <g stroke="#B07A3C" stroke-width="2.5" fill="none" opacity="0.85">
+      <path d="M852 712 Q878 688 898 668"/>
+      <path d="M858 724 Q886 712 908 696"/>
+    </g>
+    <circle cx="850" cy="722" r="3.5" fill="#F2A03D"/>
+    <circle cx="840" cy="716" r="3.5" fill="#F2A03D"/>
+  </g>
+
+  <!-- ПАУК -->
+  <g id="spider">
+    <ellipse cx="1030" cy="894" rx="140" ry="12" fill="#000000" opacity="0.45"/>
+    <g stroke="#2E2320" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M1004 662 L948 566 L892 682 L878 888"/>
+      <path d="M1012 680 L952 638 L906 726 L898 892"/>
+      <path d="M1020 700 L976 702 L946 786 L940 894"/>
+      <path d="M1026 716 L992 752 L972 822 L966 894"/>
+      <path d="M1056 662 L1112 566 L1168 682 L1182 888"/>
+      <path d="M1048 680 L1108 638 L1154 726 L1162 892"/>
+      <path d="M1040 700 L1084 702 L1114 786 L1120 894"/>
+      <path d="M1034 716 L1068 752 L1088 822 L1094 894"/>
+    </g>
+    <circle cx="1030" cy="686" r="44" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.55"/>
+    <circle cx="1030" cy="780" r="74" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.55"/>
+    <circle cx="1030" cy="780" r="74" fill="none" stroke="#B07A3C" stroke-width="1" opacity="0.3"/>
+    <path d="M1030 706 L1030 854" stroke="#B07A3C" stroke-width="1.5" opacity="0.35"/>
+    <path d="M972 762 Q1030 730 1088 762" fill="none" stroke="#B07A3C" stroke-width="1.5" opacity="0.3"/>
+    <circle cx="1012" cy="668" r="3.5" fill="#F2A03D"/>
+    <circle cx="1024" cy="662" r="3.5" fill="#F2A03D"/>
+    <circle cx="1038" cy="662" r="3.5" fill="#F2A03D"/>
+    <circle cx="1050" cy="668" r="3.5" fill="#F2A03D"/>
+  </g>
+
+  <!-- БОГОМОЛ -->
+  <g id="mantis">
+    <ellipse cx="1405" cy="894" rx="112" ry="12" fill="#000000" opacity="0.45"/>
+
+    <!-- задние и средние ноги -->
+    <g stroke="#2E2320" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M1378 700 L1322 752 L1312 858 L1318 894"/>
+      <path d="M1394 764 L1348 802 L1340 868 L1344 894"/>
+      <path d="M1442 700 L1498 752 L1508 858 L1502 894"/>
+      <path d="M1428 764 L1472 802 L1480 868 L1476 894"/>
+    </g>
+    <g stroke="#4A5450" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.35">
+      <path d="M1375 705 L1319 755 L1310 858"/>
+      <path d="M1445 705 L1501 755 L1510 858"/>
+    </g>
+
+    <!-- брюшко -->
+    <ellipse cx="1412" cy="772" rx="58" ry="96" transform="rotate(6 1412 772)" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M1362 706 Q1410 684 1464 708" fill="none" stroke="#B07A3C" stroke-width="2" opacity="0.6"/>
+    <path d="M1356 754 Q1408 732 1468 756" fill="none" stroke="#B07A3C" stroke-width="2" opacity="0.45"/>
+    <path d="M1358 806 Q1410 784 1464 808" fill="none" stroke="#B07A3C" stroke-width="2" opacity="0.35"/>
+    <path d="M1364 852 Q1412 832 1458 854" fill="none" stroke="#B07A3C" stroke-width="2" opacity="0.25"/>
+
+    <!-- трещина панциря и обнажённая плоть -->
+    <polygon points="1398,700 1422,738 1404,766 1428,800 1402,818 1388,786 1406,762 1386,734" fill="#6E1F1C"/>
+    <polyline points="1398,694 1418,736 1402,762 1424,798 1404,824 1390,788 1408,760 1388,730"
+              fill="none" stroke="#B07A3C" stroke-width="3" stroke-linejoin="round"/>
+    <polyline points="1392,700 1410,734 1398,758" fill="none" stroke="#F2A03D" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- грудь -->
+    <polygon points="1372,470 1432,470 1422,692 1382,692" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+    <path d="M1378 512 L1424 512 M1380 556 L1422 556 M1382 600 L1420 600 M1384 644 L1418 644"
+          stroke="#B07A3C" stroke-width="1.5" opacity="0.3"/>
+    <rect x="1390" y="436" width="22" height="38" fill="#2E2320"/>
+
+    <!-- хватательные передние ноги -->
+    <g stroke="#2E2320" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M1378 502 L1306 442"/>
+      <path d="M1306 442 L1332 540"/>
+      <path d="M1426 502 L1498 442"/>
+      <path d="M1498 442 L1474 540"/>
+    </g>
+    <g stroke="#B07A3C" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75">
+      <path d="M1332 540 L1362 548"/>
+      <path d="M1474 540 L1444 548"/>
+      <path d="M1312 452 L1298 462 M1318 472 L1302 482 M1326 492 L1312 502 M1334 512 L1322 524"/>
+    </g>
+    <g fill="#2E2320">
+      <path d="M1362 548 L1382 556 L1366 566 Z"/>
+      <path d="M1444 548 L1424 556 L1440 566 Z"/>
+    </g>
+
+    <!-- голова -->
+    <path d="M1380 356 L1428 356 L1442 402 L1416 432 L1388 432 L1366 402 Z" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.55"/>
+    <circle cx="1386" cy="384" r="7" fill="#F2A03D"/>
+    <circle cx="1422" cy="384" r="7" fill="#F2A03D"/>
+    <path d="M1396 422 L1410 422 L1408 438 L1400 438 Z" fill="#6E1F1C"/>
+
+    <!-- усы: один длиннее и надломлен -->
+    <g stroke="#B07A3C" stroke-width="2.5" fill="none" opacity="0.85">
+      <path d="M1384 352 Q1326 288 1300 198 L1288 150"/>
+      <path d="M1424 352 Q1450 290 1446 232 L1440 122"/>
+      <path d="M1432 358 Q1470 330 1486 292"/>
+    </g>
+  </g>
+
+  <!-- ВЫСОТНАЯ СКОБА -->
+  <g id="height-bracket">
+    <line x1="1215" y1="122" x2="1215" y2="900" stroke="#4A5450" stroke-width="1" stroke-dasharray="4 6" opacity="0.7"/>
+    <line x1="1207" y1="122" x2="1223" y2="122" stroke="#D64533" stroke-width="2"/>
+    <line x1="1207" y1="900" x2="1223" y2="900" stroke="#4A5450" stroke-width="2"/>
+    <line x1="1207" y1="500" x2="1223" y2="500" stroke="#8C8578" stroke-width="1.5"/>
+    <text x="1205" y="114" font-size="11" font-weight="700" fill="#D64533" text-anchor="end">3.5 М</text>
+  </g>
+
+  <!-- ПОДПИСИ -->
+  <g id="labels">
+    <g id="label-human">
+      <text x="210" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#8C8578" text-anchor="middle">ЧЕЛОВЕК</text>
+      <text x="210" y="950" font-size="10" fill="#8C8578" text-anchor="middle">1.8 м · точка отсчёта</text>
+      <text x="210" y="972" font-size="11" fill="#4A5450" text-anchor="middle">не юнит · без статов</text>
+    </g>
+
+    <g id="label-roach">
+      <text x="430" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#D6E4E0" text-anchor="middle">ТАРАКАН</text>
+      <text x="430" y="950" font-size="10" fill="#8C8578" text-anchor="middle">large_cockroach · 0.8 м</text>
+      <text x="430" y="972" font-size="11" fill="#8C8578" text-anchor="middle">HP 5 · Броня 2 · Ход 5</text>
+    </g>
+
+    <g id="label-ant">
+      <text x="620" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#D6E4E0" text-anchor="middle">МУРАВЕЙ</text>
+      <text x="620" y="950" font-size="10" fill="#8C8578" text-anchor="middle">large_ant · 1.0 м</text>
+      <text x="620" y="972" font-size="11" fill="#8C8578" text-anchor="middle">HP 6 · Броня 1 · Ход 6</text>
+    </g>
+
+    <g id="label-wasp">
+      <text x="810" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#D6E4E0" text-anchor="middle">ОСА</text>
+      <text x="810" y="950" font-size="10" fill="#8C8578" text-anchor="middle">large_wasp · 1.2 м</text>
+      <text x="810" y="972" font-size="11" fill="#8C8578" text-anchor="middle">HP 3 · Броня 0 · Ход 7</text>
+    </g>
+
+    <g id="label-spider">
+      <text x="1030" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#D6E4E0" text-anchor="middle">ПАУК</text>
+      <text x="1030" y="950" font-size="10" fill="#8C8578" text-anchor="middle">large_spider · 1.5 м</text>
+      <text x="1030" y="972" font-size="11" fill="#8C8578" text-anchor="middle">HP 5 · Броня 0 · Ход 6</text>
+    </g>
+
+    <g id="label-mantis">
+      <text x="1390" y="930" font-size="16" font-weight="700" letter-spacing="2" fill="#D64533" text-anchor="middle">БОГОМОЛ · БОСС</text>
+      <text x="1390" y="950" font-size="10" fill="#8C8578" text-anchor="middle">huge_mantis · 3.5 м</text>
+      <text x="1390" y="972" font-size="11" fill="#8C8578" text-anchor="middle">HP 8 · Броня 2 · Ход 6</text>
+    </g>
+  </g>
+
+  <g id="footer">
+    <text x="80" y="1000" font-size="0" fill="#14181A"> </text>
+  </g>
+</svg>

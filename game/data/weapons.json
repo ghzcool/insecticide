@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "weapons": [
+    {
+      "id": "assault_rifle",
+      "name": "Assault rifle",
+      "slot": "primary",
+      "damage": "1d8",
+      "range": "ranged",
+      "properties": [],
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "smg",
+      "name": "Submachine gun",
+      "slot": "primary",
+      "damage": "1d6",
+      "range": "ranged",
+      "properties": ["shoot_again"],
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "shotgun",
+      "name": "Shotgun",
+      "slot": "primary",
+      "damage": "2d6",
+      "range": "ranged",
+      "properties": ["distance_penalty"],
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "sniper_rifle",
+      "name": "Sniper rifle",
+      "slot": "primary",
+      "damage": "1d10",
+      "range": "ranged",
+      "properties": ["reroll"],
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "mg",
+      "name": "Machine gun",
+      "slot": "primary",
+      "damage": "3d6",
+      "range": "ranged",
+      "properties": ["distance_penalty"],
+      "acquisition": "loot_box",
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "machete",
+      "name": "Machete",
+      "slot": "primary",
+      "damage": "2d6",
+      "range": "melee",
+      "properties": [],
+      "consumable": false,
+      "needs_review": false,
+      "balance": "draft"
+    },
+    {
+      "id": "pistol",
+      "name": "Pistol",
+      "slot": "secondary",
+      "damage": "1d4",
+      "range": "ranged",
+      "properties": [],
+      "consumable": false,
+      "needs_review": false
+    },
+    {
+      "id": "medical_kit",
+      "name": "Medical kit",
+      "slot": "secondary",
+      "damage": null,
+      "range": "self",
+      "properties": ["heal", "healing_icon"],
+      "consumable": false,
+      "needs_review": false,
+      "heal": "1d4"
+    },
+    {
+      "id": "grenade",
+      "name": "Grenade",
+      "slot": "secondary",
+      "damage": "1d6",
+      "range": "ranged",
+      "properties": ["throw", "aoe"],
+      "consumable": true,
+      "needs_review": false,
+      "balance": "draft",
+      "throw_distance": "2d4",
+      "aoe_radius": 1
+    },
+    {
+      "id": "landmine",
+      "name": "Landmine",
+      "slot": "secondary",
+      "damage": "1d6",
+      "range": "self",
+      "properties": ["aoe", "delayed_activation"],
+      "consumable": true,
+      "needs_review": false,
+      "balance": "draft",
+      "aoe_radius": 1
+    },
+    {
+      "id": "knives",
+      "name": "Knives",
+      "slot": "secondary",
+      "damage": "1d6",
+      "range": "ranged",
+      "properties": ["distance_penalty"],
+      "consumable": false,
+      "needs_review": false,
+      "balance": "draft"
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "slot": "secondary",
+      "damage": null,
+      "range": "self",
+      "properties": ["armor_bonus"],
+      "consumable": false,
+      "needs_review": false,
+      "balance": "draft",
+      "armor_bonus": 1
+    }
+  ]
+}

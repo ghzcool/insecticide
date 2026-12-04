@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     font-family="Segoe UI, Arial, sans-serif" shape-rendering="geometricPrecision">
+  <title>INSECTICIDE — палитра</title>
+  <desc>Концепт-борд палитры: 14 ролей цвета, сгруппированных в основу, свет, органику и интерфейс.
+        Внизу — правило пропорции 70/20/10. Векторный референс, не финальный ассет.</desc>
+
+  <!-- ФОН -->
+  <g id="bg">
+    <rect width="1600" height="1000" fill="#14181A"/>
+    <rect x="0" y="0" width="1600" height="8" fill="#4A5450" opacity="0.55"/>
+  </g>
+
+  <!-- ШАПКА -->
+  <g id="header">
+    <text x="80" y="50" font-size="13" letter-spacing="3" fill="#8C8578">03 · ART DIRECTION · BOARD 01</text>
+    <text x="80" y="106" font-size="54" font-weight="700" letter-spacing="2" fill="#D6E4E0">ПАЛИТРА</text>
+    <text x="1520" y="52" font-size="13" letter-spacing="2" fill="#8C8578" text-anchor="end">ХОЛОДНЫЙ ЦЕХ / FLAT MATERIAL</text>
+    <text x="1520" y="106" font-size="13" letter-spacing="2" fill="#F2A03D" text-anchor="end">14 РОЛЕЙ · 12 ЦВЕТОВ</text>
+    <text x="80" y="140" font-size="17" fill="#8C8578">Цвет — это информация. Сначала металл и тень, потом холодный свет, и только 10% на акцент.</text>
+    <line x1="80" y1="164" x2="1520" y2="164" stroke="#4A5450" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- ОСНОВА -->
+  <g id="group-base">
+    <text x="80" y="204" font-size="18" font-weight="700" letter-spacing="2.4" fill="#D6E4E0">ОСНОВА</text>
+    <line x1="80" y1="218" x2="260" y2="218" stroke="#4A5450" stroke-width="2"/>
+
+    <g id="swatch-metal">
+      <rect x="80" y="240" width="180" height="120" rx="6" fill="#4A5450" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="278" y="306" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.10">01</text>
+      <text x="80" y="376" font-size="16" font-weight="600" fill="#D6E4E0">Металл, стены</text>
+      <text x="80" y="396" font-size="13" letter-spacing="0.5" fill="#8C8578">#4A5450</text>
+    </g>
+
+    <g id="swatch-shadow">
+      <rect x="80" y="406" width="180" height="120" rx="6" fill="#161B1A" stroke="#4A5450" stroke-opacity="0.8"/>
+      <text x="278" y="472" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.10">02</text>
+      <text x="80" y="542" font-size="16" font-weight="600" fill="#D6E4E0">Тень, глубина</text>
+      <text x="80" y="562" font-size="13" letter-spacing="0.5" fill="#8C8578">#161B1A</text>
+    </g>
+
+    <g id="swatch-floor">
+      <rect x="80" y="572" width="180" height="120" rx="6" fill="#8C8578" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="278" y="638" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.10">03</text>
+      <text x="80" y="708" font-size="16" font-weight="600" fill="#D6E4E0">Пол, панели</text>
+      <text x="80" y="728" font-size="13" letter-spacing="0.5" fill="#8C8578">#8C8578</text>
+    </g>
+  </g>
+
+  <!-- СВЕТ И СИГНАЛЫ -->
+  <g id="group-light">
+    <text x="420" y="204" font-size="18" font-weight="700" letter-spacing="2.4" fill="#D6E4E0">СВЕТ И СИГНАЛЫ</text>
+    <line x1="420" y1="218" x2="600" y2="218" stroke="#4A5450" stroke-width="2"/>
+
+    <g id="swatch-cold-light">
+      <rect x="420" y="240" width="180" height="120" rx="6" fill="#D6E4E0" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="618" y="306" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">04</text>
+      <text x="420" y="376" font-size="16" font-weight="600" fill="#D6E4E0">Основной свет</text>
+      <text x="420" y="396" font-size="13" letter-spacing="0.5" fill="#8C8578">#D6E4E0</text>
+    </g>
+
+    <g id="swatch-amber">
+      <rect x="420" y="406" width="180" height="120" rx="6" fill="#F2A03D" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="618" y="472" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">05</text>
+      <text x="420" y="542" font-size="16" font-weight="600" fill="#D6E4E0">Интерактив, консоли</text>
+      <text x="420" y="562" font-size="13" letter-spacing="0.5" fill="#8C8578">#F2A03D</text>
+    </g>
+
+    <g id="swatch-alarm">
+      <rect x="420" y="572" width="180" height="120" rx="6" fill="#D64533" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="618" y="638" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.22">06</text>
+      <text x="420" y="708" font-size="16" font-weight="600" fill="#D6E4E0">Тревога, опасность</text>
+      <text x="420" y="728" font-size="13" letter-spacing="0.5" fill="#8C8578">#D64533</text>
+    </g>
+  </g>
+
+  <!-- ОРГАНИКА -->
+  <g id="group-organic">
+    <text x="760" y="204" font-size="18" font-weight="700" letter-spacing="2.4" fill="#D6E4E0">ОРГАНИКА</text>
+    <line x1="760" y1="218" x2="940" y2="218" stroke="#4A5450" stroke-width="2"/>
+
+    <g id="swatch-chitin">
+      <rect x="760" y="240" width="180" height="120" rx="6" fill="#2E2320" stroke="#B07A3C" stroke-opacity="0.45"/>
+      <text x="958" y="306" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.10">07</text>
+      <text x="760" y="376" font-size="16" font-weight="600" fill="#D6E4E0">Хитин</text>
+      <text x="760" y="396" font-size="13" letter-spacing="0.5" fill="#8C8578">#2E2320</text>
+    </g>
+
+    <g id="swatch-chitin-gloss">
+      <rect x="760" y="406" width="180" height="120" rx="6" fill="#B07A3C" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="958" y="472" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">08</text>
+      <text x="760" y="542" font-size="16" font-weight="600" fill="#D6E4E0">Блик хитина</text>
+      <text x="760" y="562" font-size="13" letter-spacing="0.5" fill="#8C8578">#B07A3C</text>
+    </g>
+
+    <g id="swatch-venom">
+      <rect x="760" y="572" width="180" height="120" rx="6" fill="#7E9B4E" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="958" y="638" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">09</text>
+      <text x="760" y="708" font-size="16" font-weight="600" fill="#D6E4E0">Яд, слизь</text>
+      <text x="760" y="728" font-size="13" letter-spacing="0.5" fill="#8C8578">#7E9B4E</text>
+    </g>
+
+    <g id="swatch-blood">
+      <rect x="760" y="738" width="180" height="120" rx="6" fill="#6E1F1C" stroke="#D64533" stroke-opacity="0.35"/>
+      <text x="958" y="804" font-size="40" font-weight="700" fill="#D6E4E0" opacity="0.10">10</text>
+      <text x="760" y="874" font-size="16" font-weight="600" fill="#D6E4E0">Кровь, органика</text>
+      <text x="760" y="894" font-size="13" letter-spacing="0.5" fill="#8C8578">#6E1F1C</text>
+    </g>
+  </g>
+
+  <!-- ИНТЕРФЕЙС -->
+  <g id="group-interface">
+    <text x="1100" y="204" font-size="18" font-weight="700" letter-spacing="2.4" fill="#D6E4E0">ИНТЕРФЕЙС</text>
+    <line x1="1100" y1="218" x2="1280" y2="218" stroke="#4A5450" stroke-width="2"/>
+
+    <g id="swatch-ally">
+      <rect x="1100" y="240" width="180" height="120" rx="6" fill="#5FA8D3" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="1298" y="306" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">11</text>
+      <text x="1100" y="376" font-size="16" font-weight="600" fill="#D6E4E0">Свой, союзник</text>
+      <text x="1100" y="396" font-size="13" letter-spacing="0.5" fill="#8C8578">#5FA8D3</text>
+    </g>
+
+    <g id="swatch-enemy">
+      <rect x="1100" y="406" width="180" height="120" rx="6" fill="#D64533" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="1298" y="472" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">12</text>
+      <text x="1100" y="542" font-size="16" font-weight="600" fill="#D6E4E0">Враг</text>
+      <text x="1100" y="562" font-size="13" letter-spacing="0.5" fill="#8C8578">#D64533</text>
+    </g>
+
+    <g id="swatch-action">
+      <rect x="1100" y="572" width="180" height="120" rx="6" fill="#F2A03D" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="1298" y="638" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">13</text>
+      <text x="1100" y="708" font-size="16" font-weight="600" fill="#D6E4E0">Доступно действие</text>
+      <text x="1100" y="728" font-size="13" letter-spacing="0.5" fill="#8C8578">#F2A03D</text>
+    </g>
+
+    <g id="swatch-screen">
+      <rect x="1100" y="738" width="180" height="120" rx="6" fill="#5E8C8A" stroke="#D6E4E0" stroke-opacity="0.18"/>
+      <text x="1298" y="804" font-size="40" font-weight="700" fill="#161B1A" opacity="0.14">14</text>
+      <text x="1100" y="874" font-size="16" font-weight="600" fill="#D6E4E0">Экран, стекло</text>
+      <text x="1100" y="894" font-size="13" letter-spacing="0.5" fill="#8C8578">#5E8C8A</text>
+    </g>
+  </g>
+
+  <!-- ПРАВИЛА -->
+  <g id="notes">
+    <rect x="80" y="752" width="648" height="144" fill="none" stroke="#4A5450" stroke-width="1" stroke-dasharray="6 6" opacity="0.8"/>
+    <text x="104" y="784" font-size="12" font-weight="700" letter-spacing="2.4" fill="#F2A03D">КАК ПОЛЬЗОВАТЬСЯ</text>
+    <text x="104" y="816" font-size="13" fill="#8C8578">Цвет персонажа — только акцент на снаряжении, не весь костюм.</text>
+    <text x="104" y="844" font-size="13" fill="#8C8578">Свет = информация: холодный — норма, янтарь — действие, красный — угроза.</text>
+    <text x="104" y="872" font-size="13" fill="#8C8578">Хитин — броня, не слизь. Глаза врага — единственный источник света.</text>
+  </g>
+
+  <!-- ПРОПОРЦИЯ 70 / 20 / 10 -->
+  <g id="ratio">
+    <text x="80" y="926" font-size="13" letter-spacing="2" fill="#8C8578">ПРАВИЛО БАЛАНСА</text>
+    <text x="1520" y="926" font-size="13" letter-spacing="2" fill="#4A5450" text-anchor="end">01 / 05</text>
+    <text x="80" y="952" font-size="14" font-weight="600" fill="#D6E4E0">70% металл и тень · 20% холодный свет · 10% акцент</text>
+
+    <!-- полоса: 70 / 20 / 10 от ширины 1440, x 80..1520 -->
+    <rect x="80" y="964" width="1008" height="24" fill="#4A5450"/>
+    <rect x="80" y="964" width="1008" height="4" fill="#D6E4E0" opacity="0.10"/>
+    <text x="96" y="981" font-size="11" letter-spacing="1" fill="#D6E4E0">70% МЕТАЛЛ И ТЕНЬ</text>
+
+    <rect x="1088" y="964" width="288" height="24" fill="#D6E4E0"/>
+    <text x="1104" y="981" font-size="11" letter-spacing="1" fill="#161B1A">20% СВЕТ</text>
+
+    <rect x="1376" y="964" width="144" height="24" fill="#F2A03D"/>
+    <text x="1392" y="981" font-size="11" letter-spacing="1" fill="#161B1A">10% АКЦЕНТ</text>
+
+    <line x1="1088" y1="960" x2="1088" y2="992" stroke="#14181A" stroke-width="2"/>
+    <line x1="1376" y1="960" x2="1376" y2="992" stroke="#14181A" stroke-width="2"/>
+  </g>
+</svg>

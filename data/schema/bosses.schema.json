@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "bosses.schema.json",
+  "title": "Bosses and hive",
+  "type": "object",
+  "required": ["version", "bosses", "hive"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "bosses": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/boss" }
+    },
+    "hive": { "$ref": "#/definitions/hive" }
+  },
+  "definitions": {
+    "phase": {
+      "type": "object",
+      "required": ["phase", "hp", "armor_class", "move", "attacks"],
+      "additionalProperties": false,
+      "properties": {
+        "phase": { "enum": [1, 2] },
+        "hp": { "type": "integer", "minimum": 1 },
+        "armor_class": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "move": { "type": "integer", "minimum": 0 },
+        "attacks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+        }
+      }
+    },
+    "boss": {
+      "type": "object",
+      "required": ["id", "name", "location", "base_template", "phases", "needs_review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "location": { "enum": ["command_module", "laboratories", "rest_zone"] },
+        "base_template": { "type": "string", "minLength": 1 },
+        "phases": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/definitions/phase" }
+        },
+        "needs_review": { "type": "boolean" }
+      }
+    },
+    "hive": {
+      "type": "object",
+      "required": ["id", "name", "hp", "armor_class", "move", "spawn_radius", "attacks", "needs_review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "hp": { "type": "integer", "minimum": 1 },
+        "armor_class": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "move": { "type": "integer", "minimum": 0 },
+        "spawn_radius": { "type": "integer", "minimum": 1 },
+        "attacks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }
+        },
+        "needs_review": { "type": "boolean" }
+      }
+    }
+  }
+}

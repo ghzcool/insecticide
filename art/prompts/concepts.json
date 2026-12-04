@@ -1,0 +1,48 @@
+{
+  "style": "stylized low-poly 3D render, isometric tactical game, retro-futurist 1980s research station, muted teal-grey palette with amber and red emergency accents, flat painterly shading, strong readable silhouettes, cinematic volumetric light, subtle film grain",
+  "negative": "text, watermark, signature, logo, ui, hud, blurry, low quality, deformed hands, extra limbs, cartoon outline, neon cyberpunk",
+  "items": [
+    {
+      "slug": "keyart",
+      "width": 1024,
+      "height": 1024,
+      "count": 3,
+      "prompt": "Key art for a tactical sci-fi horror game. Four armored soldiers stand in a narrow corridor of an abandoned research station, seen from behind at a low angle, red emergency lamps glowing on the walls, steam and sparks, painted metal panels with yellow-black hazard stripes, a huge centipede silhouette hanging on the ceiling above them, cold teal shadows, dark negative space at the top, dramatic cinematic composition."
+    },
+    {
+      "slug": "ingame",
+      "width": 1024,
+      "height": 576,
+      "count": 4,
+      "prompt": "Isometric gameplay view of a turn-based tactics game, high orthographic camera looking down at 55 degrees, corridor intersection inside a space station, two soldiers crouched behind metal crates taking cover, one soldier aiming a rifle, a car-sized cockroach emerging from a doorway, a wounded soldier lying on the floor with a medic kneeling beside him, cold overhead lights, amber console glow, dark corners, clean readable shapes, diorama look, no user interface."
+    },
+    {
+      "slug": "squad",
+      "width": 1024,
+      "height": 768,
+      "count": 3,
+      "prompt": "Character lineup of four tactical operators standing side by side, full body front view, neutral dark grey studio background, consistent style: officer with dull yellow shoulder stripe and tablet on thigh, medic with white accents and a big backpack with a red cross, heavy with orange accents and massive shoulder pads holding a shotgun, sniper with blue accents and a long scoped rifle under a hood, worn exosuits over jumpsuits, knee pads, gloves, flashlights, helmets with faceplates, no visible faces, grounded and practical."
+    },
+    {
+      "slug": "enemies",
+      "width": 1024,
+      "height": 768,
+      "count": 3,
+      "prompt": "Creature design sheet of giant insects from a research station, dark background, realistic glossy chitin with asymmetric details, pinpoint glowing eyes: a dog-sized cockroach, a wasp with a long stinger, a thick-legged spider, an ant soldier, and a towering praying mantis boss with a cracked carapace, small human silhouette for scale reference, menacing but readable silhouettes, muted brown and amber chitin with honey highlights."
+    },
+    {
+      "slug": "lab",
+      "width": 1024,
+      "height": 576,
+      "count": 3,
+      "prompt": "Environment concept art of an abandoned biology laboratory on a space station, shattered containment tubes leaking green fluid, overturned lab benches, scattered papers, blood drag marks leading to an open ventilation grate, one flickering amber lamp, cold light from a broken window, organic webbing growing over cables and pipes, wide angle, empty and threatening, no characters."
+    },
+    {
+      "slug": "hive",
+      "width": 1024,
+      "height": 1024,
+      "count": 2,
+      "prompt": "Concept art of a hive inside a space station engineering bay: organic chitin mass grown through industrial pipes and machinery, egg sacs glowing amber from inside, cables fused with webbing, a forklift half swallowed by the growth, cold teal light contrasting the warm glow, ominous and quiet, no characters."
+    }
+  ]
+}

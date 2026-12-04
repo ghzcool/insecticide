@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "maps.schema.json",
+  "title": "Battle map",
+  "type": "object",
+  "required": ["id", "zone", "size", "terrain", "props", "markers"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "zone": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "size": { "$ref": "#/definitions/cell" },
+    "terrain": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^[.#DHLt=!TBOYCG ]+$" }
+    },
+    "props": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/prop" }
+    },
+    "markers": { "$ref": "#/definitions/markers" },
+    "zones": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/zone" }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requires_item": { "type": ["string", "null"] },
+        "next": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "definitions": {
+    "cell": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "integer", "minimum": 0 }
+    },
+    "cells": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/cell" }
+    },
+    "prop": {
+      "type": "object",
+      "required": ["cell", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "cell": { "$ref": "#/definitions/cell" },
+        "type": {
+          "enum": [
+            "cover_low", "cover_high", "crate", "barrel", "table", "cabinet", "locker",
+            "console", "generator", "door", "loot_weapon", "loot_armor",
+            "chair", "tank", "crate_stack", "pipes"
+          ]
+        },
+        "rot": { "enum": [0, 90, 180, 270] },
+        "walkable": { "type": "boolean" }
+      }
+    },
+    "markers": {
+      "type": "object",
+      "required": ["player_start", "enemy_spawns"],
+      "additionalProperties": false,
+      "properties": {
+        "player_start": { "$ref": "#/definitions/cells" },
+        "enemy_spawns": { "$ref": "#/definitions/cells" },
+        "enemy_kinds": { "type": "array", "items": { "type": "string" } },
+        "loot_large": { "$ref": "#/definitions/cells" },
+        "loot_small": { "$ref": "#/definitions/cells" },
+        "hive": { "$ref": "#/definitions/cells" },
+        "exit": { "$ref": "#/definitions/cells" },
+        "extraction": { "$ref": "#/definitions/cells" },
+        "boss": { "$ref": "#/definitions/cells" }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "cells"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "cells": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/definitions/cell" }
+        }
+      }
+    }
+  }
+}

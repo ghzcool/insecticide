@@ -1,0 +1,611 @@
+{
+  "name": "ДЕМО-УРОВЕНЬ · СКЛАДЫ",
+  "subtitle": "Плейсхолдеры из атласов · три помещения, коридор, точки спавна и выхода",
+  "cell": 64,
+  "size": [
+    22,
+    14
+  ],
+  "floor": {
+    "default": "floor_deck",
+    "cells": {
+      "1,6": "floor_grate",
+      "1,7": "floor_grate",
+      "2,6": "floor_grate",
+      "2,7": "floor_grate",
+      "3,6": "floor_grate",
+      "3,7": "floor_grate",
+      "4,6": "floor_grate",
+      "4,7": "floor_grate",
+      "5,6": "floor_grate",
+      "5,7": "floor_grate",
+      "6,6": "floor_grate",
+      "6,7": "floor_grate",
+      "7,6": "floor_grate",
+      "7,7": "floor_grate",
+      "8,6": "floor_grate",
+      "8,7": "floor_grate",
+      "9,6": "floor_grate",
+      "9,7": "floor_grate",
+      "10,6": "floor_grate",
+      "10,7": "floor_grate",
+      "11,6": "floor_grate",
+      "11,7": "floor_grate",
+      "12,6": "floor_grate",
+      "12,7": "floor_grate",
+      "13,6": "floor_grate",
+      "13,7": "floor_grate",
+      "14,6": "floor_grate",
+      "14,7": "floor_grate",
+      "15,6": "floor_grate",
+      "15,7": "floor_grate",
+      "16,6": "floor_grate",
+      "16,7": "floor_grate",
+      "17,6": "floor_grate",
+      "17,7": "floor_grate",
+      "18,6": "floor_grate",
+      "18,7": "floor_grate",
+      "19,6": "floor_grate",
+      "19,7": "floor_grate",
+      "20,6": "floor_grate",
+      "20,7": "floor_grate",
+      "9,8": "floor_hazard",
+      "10,8": "floor_hazard",
+      "11,8": "floor_hazard",
+      "12,8": "floor_hazard",
+      "13,8": "floor_hazard",
+      "18,4": "floor_blood",
+      "19,4": "floor_blood"
+    }
+  },
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "asset": "wall_door",
+      "scale": 1.5
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 15,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 17,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 17,
+      "y": 5,
+      "asset": "wall_door",
+      "scale": 1.5
+    },
+    {
+      "x": 18,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 18,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 19,
+      "y": 1,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 19,
+      "y": 5,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 20,
+      "y": 1,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 20,
+      "y": 5,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 20,
+      "y": 2,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 20,
+      "y": 3,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 20,
+      "y": 4,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 8,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 8,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 9,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 9,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 10,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 10,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 11,
+      "y": 9,
+      "asset": "wall_door",
+      "scale": 1.5
+    },
+    {
+      "x": 11,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 12,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 12,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 13,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 13,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 14,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 15,
+      "y": 9,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 15,
+      "y": 12,
+      "asset": "wall_wall",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 9,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 12,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 10,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "asset": "wall_corner",
+      "scale": 1.5
+    },
+    {
+      "x": 16,
+      "y": 11,
+      "asset": "wall_corner",
+      "scale": 1.5
+    }
+  ],
+  "props": [
+    {
+      "x": 2,
+      "y": 2,
+      "asset": "props_room_table",
+      "scale": 1.15
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "asset": "props_room_cabinet",
+      "scale": 1.3
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "asset": "props_room_crate",
+      "scale": 1.0
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "asset": "props_room_barrel",
+      "scale": 1.1
+    },
+    {
+      "x": 15,
+      "y": 2,
+      "asset": "props_combat_locker",
+      "scale": 1.35
+    },
+    {
+      "x": 18,
+      "y": 2,
+      "asset": "props_combat_ammo",
+      "scale": 1.0
+    },
+    {
+      "x": 16,
+      "y": 4,
+      "asset": "props_tech_server",
+      "scale": 1.35
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "asset": "props_room_barrel",
+      "scale": 1.1
+    },
+    {
+      "x": 8,
+      "y": 11,
+      "asset": "props_room_crate",
+      "scale": 1.0
+    },
+    {
+      "x": 14,
+      "y": 10,
+      "asset": "props_tech_server",
+      "scale": 1.35
+    },
+    {
+      "x": 15,
+      "y": 11,
+      "asset": "props_tech_chemical",
+      "scale": 1.1
+    },
+    {
+      "x": 12,
+      "y": 11,
+      "asset": "props_tech_equipment",
+      "scale": 1.0
+    }
+  ],
+  "units": [
+    {
+      "x": 4,
+      "y": 7,
+      "asset": "officer_b_front",
+      "scale": 1.45
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "asset": "medic_b_front",
+      "scale": 1.45
+    },
+    {
+      "x": 16,
+      "y": 7,
+      "asset": "heavy_b_front",
+      "scale": 1.5
+    },
+    {
+      "x": 17,
+      "y": 7,
+      "asset": "sniper_b_front",
+      "scale": 1.45
+    }
+  ],
+  "markers": [
+    {
+      "x": 3,
+      "y": 7,
+      "asset": "marker_spawn",
+      "scale": 0.9
+    },
+    {
+      "x": 19,
+      "y": 7,
+      "asset": "marker_exit",
+      "scale": 0.9
+    },
+    {
+      "x": 13,
+      "y": 11,
+      "asset": "marker_loot",
+      "scale": 0.8
+    },
+    {
+      "x": 10,
+      "y": 11,
+      "asset": "marker_hazard",
+      "scale": 0.8
+    }
+  ],
+  "legend": [
+    {
+      "asset": "floor_deck",
+      "label": "пол"
+    },
+    {
+      "asset": "wall_wall",
+      "label": "стена"
+    },
+    {
+      "asset": "wall_door",
+      "label": "дверь"
+    },
+    {
+      "asset": "props_room_crate",
+      "label": "ящик"
+    },
+    {
+      "asset": "officer_front",
+      "label": "отряд"
+    },
+    {
+      "asset": "marker_loot",
+      "label": "лут"
+    }
+  ]
+}

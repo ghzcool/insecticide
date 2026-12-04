@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     font-family="Segoe UI, Arial, sans-serif" shape-rendering="geometricPrecision">
+  <title>INSECTICIDE — отряд</title>
+  <desc>Четыре силуэта классов в одном масштабе: Officer, Medic, Heavy, Sniper.
+        Блочные формы без лиц, цвет класса только на плече, визоре и ранце.</desc>
+
+  <g id="bg">
+    <rect width="1600" height="1000" fill="#14181A"/>
+    <rect x="0" y="0" width="1600" height="8" fill="#4A5450" opacity="0.55"/>
+  </g>
+
+  <g id="header">
+    <text x="80" y="44" font-size="13" letter-spacing="3" fill="#8C8578">04 · ART DIRECTION · BOARD 04</text>
+    <text x="80" y="104" font-size="54" font-weight="700" letter-spacing="3" fill="#D6E4E0">ОТРЯД</text>
+    <text x="80" y="140" font-size="16" fill="#8C8578">Четыре специалиста. Силуэт читается за 0.2 с, лиц нет — только забрало и снаряжение.</text>
+    <text x="1520" y="52" font-size="12" letter-spacing="2" fill="#8C8578" text-anchor="end">РОСТ 1.8 М · 520 PX</text>
+    <text x="1520" y="74" font-size="12" letter-spacing="2" fill="#F2A03D" text-anchor="end">ЦВЕТ — ТОЛЬКО АКЦЕНТ</text>
+    <line x1="80" y1="176" x2="1520" y2="176" stroke="#4A5450" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- ПОДСТАВКИ -->
+  <g id="pedestals">
+    <g id="pedestal-officer">
+      <rect x="90" y="200" width="300" height="540" fill="#161B1A" stroke="#4A5450" stroke-width="1" opacity="0.55"/>
+      <rect x="90" y="200" width="300" height="4" fill="#C8A24A" opacity="0.8"/>
+      <ellipse cx="240" cy="738" rx="96" ry="14" fill="#000000" opacity="0.4"/>
+      <rect x="90" y="742" width="300" height="14" fill="#161B1A" stroke="#4A5450" stroke-width="1"/>
+    </g>
+    <g id="pedestal-medic">
+      <rect x="450" y="200" width="300" height="540" fill="#161B1A" stroke="#4A5450" stroke-width="1" opacity="0.55"/>
+      <rect x="450" y="200" width="300" height="4" fill="#D8D5CC" opacity="0.8"/>
+      <ellipse cx="600" cy="738" rx="96" ry="14" fill="#000000" opacity="0.4"/>
+      <rect x="450" y="742" width="300" height="14" fill="#161B1A" stroke="#4A5450" stroke-width="1"/>
+    </g>
+    <g id="pedestal-heavy">
+      <rect x="810" y="200" width="300" height="540" fill="#161B1A" stroke="#4A5450" stroke-width="1" opacity="0.55"/>
+      <rect x="810" y="200" width="300" height="4" fill="#C2622E" opacity="0.9"/>
+      <ellipse cx="960" cy="738" rx="104" ry="15" fill="#000000" opacity="0.4"/>
+      <rect x="810" y="742" width="300" height="14" fill="#161B1A" stroke="#4A5450" stroke-width="1"/>
+    </g>
+    <g id="pedestal-sniper">
+      <rect x="1170" y="200" width="300" height="540" fill="#161B1A" stroke="#4A5450" stroke-width="1" opacity="0.55"/>
+      <rect x="1170" y="200" width="300" height="4" fill="#5FA8D3" opacity="0.9"/>
+      <ellipse cx="1320" cy="738" rx="96" ry="14" fill="#000000" opacity="0.4"/>
+      <rect x="1170" y="742" width="300" height="14" fill="#161B1A" stroke="#4A5450" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- ============ OFFICER ============ -->
+  <g id="officer" transform="translate(240,0)">
+    <path d="M20 240 L34 186" stroke="#8C8578" stroke-width="2"/>
+    <circle cx="35" cy="184" r="3.5" fill="#F2A03D"/>
+
+    <rect x="-30" y="360" width="66" height="150" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-38" y="582" width="32" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="6" y="582" width="32" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-42" y="638" width="38" height="20" rx="4" fill="#4A5450"/>
+    <rect x="4" y="638" width="38" height="20" rx="4" fill="#4A5450"/>
+    <rect x="-46" y="712" width="42" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="4" y="712" width="42" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+
+    <polygon points="-60,342 60,342 48,566 -48,566" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-42" y="364" width="84" height="122" rx="6" fill="#4A5450" stroke="#161B1A" stroke-width="1.5"/>
+    <line x1="0" y1="370" x2="0" y2="480" stroke="#161B1A" stroke-width="1.5" opacity="0.6"/>
+    <rect x="-50" y="558" width="100" height="22" fill="#2E2320"/>
+    <rect x="-12" y="562" width="24" height="12" rx="2" fill="#8C8578"/>
+
+    <rect x="-82" y="304" width="164" height="38" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-78" y="308" width="30" height="30" rx="4" fill="#C8A24A"/>
+    <rect x="-8" y="316" width="16" height="6" rx="2" fill="#C8A24A" opacity="0.8"/>
+
+    <rect x="-92" y="342" width="26" height="116" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="66" y="342" width="26" height="116" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-96" y="450" width="32" height="24" rx="4" fill="#2E2320"/>
+    <rect x="64" y="450" width="32" height="24" rx="4" fill="#2E2320"/>
+
+    <rect x="-12" y="286" width="24" height="22" fill="#2E2320"/>
+    <path d="M-34 288 L-34 250 Q-34 216 0 216 Q34 216 34 250 L34 288 Z" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-28" y="250" width="56" height="16" rx="4" fill="#161B1A" stroke="#C8A24A" stroke-width="1.5"/>
+    <circle cx="0" cy="234" r="4" fill="#D6E4E0" opacity="0.9"/>
+
+    <!-- винтовка -->
+    <g transform="rotate(-8 0 470)">
+      <rect x="-104" y="462" width="176" height="12" rx="3" fill="#2E2320" stroke="#8C8578" stroke-width="1"/>
+      <rect x="-72" y="472" width="18" height="26" rx="2" fill="#2E2320"/>
+      <rect x="44" y="458" width="34" height="6" rx="2" fill="#4A5450"/>
+      <rect x="66" y="460" width="40" height="16" rx="2" fill="#2E2320"/>
+      <rect x="-30" y="476" width="24" height="18" rx="3" fill="#2E2320"/>
+      <rect x="60" y="476" width="24" height="18" rx="3" fill="#2E2320"/>
+    </g>
+
+    <!-- планшет на бедре -->
+    <g transform="rotate(-6 0 610)">
+      <rect x="-58" y="596" width="42" height="32" rx="3" fill="#161B1A" stroke="#C8A24A" stroke-width="1.5"/>
+      <line x1="-52" y1="604" x2="-24" y2="604" stroke="#C8A24A" stroke-width="1.5" opacity="0.8"/>
+      <line x1="-52" y1="611" x2="-30" y2="611" stroke="#C8A24A" stroke-width="1.5" opacity="0.5"/>
+      <line x1="-52" y1="618" x2="-34" y2="618" stroke="#C8A24A" stroke-width="1.5" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- ============ MEDIC ============ -->
+  <g id="medic" transform="translate(600,0)">
+    <rect x="36" y="330" width="70" height="190" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="36" y="330" width="70" height="190" rx="10" fill="#161B1A" opacity="0.2"/>
+
+    <rect x="-38" y="582" width="32" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="6" y="582" width="32" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-42" y="638" width="38" height="20" rx="4" fill="#4A5450"/>
+    <rect x="4" y="638" width="38" height="20" rx="4" fill="#4A5450"/>
+    <rect x="-46" y="712" width="42" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="4" y="712" width="42" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+
+    <polygon points="-58,342 58,342 46,566 -46,566" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-40" y="364" width="80" height="122" rx="6" fill="#4A5450" stroke="#161B1A" stroke-width="1.5"/>
+    <rect x="-48" y="558" width="96" height="22" fill="#2E2320"/>
+    <rect x="-12" y="562" width="24" height="12" rx="2" fill="#8C8578"/>
+
+    <rect x="-80" y="304" width="160" height="38" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-76" y="308" width="30" height="30" rx="4" fill="#D8D5CC"/>
+    <rect x="24" y="308" width="30" height="30" rx="4" fill="#D8D5CC" opacity="0.35"/>
+
+    <rect x="-90" y="342" width="26" height="112" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="64" y="342" width="26" height="112" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-94" y="446" width="32" height="24" rx="4" fill="#2E2320"/>
+    <rect x="62" y="446" width="32" height="24" rx="4" fill="#2E2320"/>
+
+    <!-- крест поверх ранца и руки, чтобы читался -->
+    <rect x="62" y="386" width="26" height="8" rx="1" fill="#D64533"/>
+    <rect x="71" y="377" width="8" height="26" rx="1" fill="#D64533"/>
+
+    <rect x="-12" y="286" width="24" height="22" fill="#2E2320"/>
+    <path d="M-34 288 L-34 250 Q-34 216 0 216 Q34 216 34 250 L34 288 Z" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-28" y="250" width="56" height="16" rx="4" fill="#161B1A" stroke="#D8D5CC" stroke-width="1.5"/>
+    <circle cx="0" cy="234" r="4" fill="#D6E4E0" opacity="0.9"/>
+
+    <!-- ПП -->
+    <g transform="rotate(-6 0 470)">
+      <rect x="-86" y="466" width="136" height="11" rx="3" fill="#2E2320" stroke="#8C8578" stroke-width="1"/>
+      <rect x="-52" y="477" width="16" height="24" rx="2" fill="#2E2320"/>
+      <rect x="10" y="460" width="26" height="6" rx="2" fill="#4A5450"/>
+      <rect x="-22" y="478" width="22" height="17" rx="3" fill="#2E2320"/>
+      <rect x="38" y="478" width="22" height="17" rx="3" fill="#2E2320"/>
+    </g>
+
+    <!-- аптечка в руке -->
+    <g transform="translate(-108,520) rotate(-8)">
+      <rect x="0" y="0" width="46" height="34" rx="4" fill="#D8D5CC" stroke="#161B1A" stroke-width="2"/>
+      <rect x="17" y="7" width="12" height="20" fill="#D64533"/>
+      <rect x="11" y="13" width="24" height="8" fill="#D64533"/>
+    </g>
+  </g>
+
+  <!-- ============ HEAVY ============ -->
+  <g id="heavy" transform="translate(960,0)">
+    <rect x="-40" y="352" width="80" height="164" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-42" y="582" width="38" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="4" y="582" width="38" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-48" y="636" width="46" height="24" rx="4" fill="#4A5450"/>
+    <rect x="2" y="636" width="46" height="24" rx="4" fill="#4A5450"/>
+    <rect x="-52" y="710" width="48" height="26" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="2"/>
+    <rect x="4" y="710" width="48" height="26" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="2"/>
+
+    <polygon points="-72,342 72,342 56,566 -56,566" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-52" y="364" width="104" height="126" rx="6" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <line x1="-52" y1="420" x2="52" y2="420" stroke="#161B1A" stroke-width="2" opacity="0.6"/>
+    <rect x="-56" y="558" width="112" height="24" fill="#2E2320"/>
+    <rect x="-14" y="562" width="28" height="14" rx="2" fill="#8C8578"/>
+
+    <rect x="-106" y="296" width="58" height="60" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="48" y="296" width="58" height="60" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-102" y="300" width="50" height="10" rx="3" fill="#C2622E"/>
+    <rect x="52" y="300" width="50" height="10" rx="3" fill="#C2622E"/>
+    <rect x="-84" y="320" width="16" height="8" rx="2" fill="#B07A3C"/>
+    <rect x="68" y="320" width="16" height="8" rx="2" fill="#B07A3C"/>
+
+    <rect x="-100" y="350" width="30" height="110" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="2"/>
+    <rect x="70" y="350" width="30" height="110" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="2"/>
+    <rect x="-104" y="448" width="36" height="26" rx="4" fill="#2E2320"/>
+    <rect x="68" y="448" width="36" height="26" rx="4" fill="#2E2320"/>
+
+    <rect x="-13" y="286" width="26" height="20" fill="#2E2320"/>
+    <path d="M-38 288 L-38 248 Q-38 212 0 212 Q38 212 38 248 L38 288 Z" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-30" y="248" width="60" height="20" rx="3" fill="#161B1A" stroke="#C2622E" stroke-width="1.5"/>
+    <rect x="-24" y="254" width="48" height="4" fill="#C2622E" opacity="0.35"/>
+    <circle cx="0" cy="230" r="4" fill="#D6E4E0" opacity="0.9"/>
+
+    <!-- лента патронов -->
+    <g fill="#B07A3C" opacity="0.9">
+      <rect x="-34" y="396" width="7" height="16" rx="2"/>
+      <rect x="-22" y="406" width="7" height="16" rx="2"/>
+      <rect x="-10" y="416" width="7" height="16" rx="2"/>
+      <rect x="2" y="426" width="7" height="16" rx="2"/>
+      <rect x="14" y="436" width="7" height="16" rx="2"/>
+      <rect x="26" y="446" width="7" height="16" rx="2"/>
+    </g>
+
+    <!-- дробовик -->
+    <g transform="rotate(-5 0 470)">
+      <rect x="-112" y="458" width="204" height="15" rx="3" fill="#2E2320" stroke="#8C8578" stroke-width="1.5"/>
+      <rect x="-112" y="473" width="86" height="10" rx="2" fill="#4A5450"/>
+      <rect x="46" y="462" width="46" height="8" rx="2" fill="#8C8578" opacity="0.5"/>
+      <rect x="-40" y="475" width="26" height="22" rx="3" fill="#2E2320"/>
+      <rect x="52" y="476" width="26" height="20" rx="3" fill="#2E2320"/>
+      <rect x="70" y="450" width="14" height="8" rx="2" fill="#2E2320"/>
+    </g>
+  </g>
+
+  <!-- ============ SNIPER ============ -->
+  <g id="sniper" transform="translate(1320,0)">
+    <rect x="-26" y="356" width="52" height="146" rx="8" fill="#4A5450" stroke="#161B1A" stroke-width="1.5" opacity="0.8"/>
+    <rect x="-34" y="582" width="28" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="6" y="582" width="28" height="138" rx="6" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-38" y="638" width="34" height="18" rx="4" fill="#4A5450"/>
+    <rect x="4" y="638" width="34" height="18" rx="4" fill="#4A5450"/>
+    <rect x="-40" y="712" width="36" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="4" y="712" width="36" height="24" rx="5" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+
+    <polygon points="-54,342 54,342 42,566 -42,566" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-38" y="366" width="76" height="116" rx="6" fill="#4A5450" stroke="#161B1A" stroke-width="1.5"/>
+    <rect x="-44" y="558" width="88" height="22" fill="#2E2320"/>
+    <rect x="-10" y="562" width="20" height="12" rx="2" fill="#8C8578"/>
+
+    <rect x="-74" y="304" width="148" height="36" rx="10" fill="#4A5450" stroke="#161B1A" stroke-width="2"/>
+    <rect x="-70" y="308" width="28" height="28" rx="4" fill="#5FA8D3"/>
+    <rect x="-6" y="314" width="14" height="6" rx="2" fill="#5FA8D3" opacity="0.7"/>
+
+    <rect x="-84" y="340" width="24" height="110" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="60" y="340" width="24" height="110" rx="8" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+    <rect x="-88" y="442" width="30" height="24" rx="4" fill="#2E2320"/>
+    <rect x="58" y="442" width="30" height="24" rx="4" fill="#2E2320"/>
+
+    <!-- капюшон -->
+    <path d="M-44 300 L-44 244 Q-44 206 0 206 Q44 206 44 244 L44 300 L26 286 L14 302 L0 286 L-14 302 L-26 286 Z"
+          fill="#2E2320" stroke="#4A5450" stroke-width="2"/>
+    <path d="M-30 262 Q0 246 30 262 L30 274 Q0 258 -30 274 Z" fill="#161B1A"/>
+    <rect x="-26" y="266" width="52" height="12" rx="3" fill="#161B1A" stroke="#5FA8D3" stroke-width="1.5"/>
+
+    <!-- снайперская винтовка -->
+    <g transform="rotate(-7 0 462)">
+      <rect x="-130" y="456" width="256" height="10" rx="2" fill="#2E2320" stroke="#8C8578" stroke-width="1"/>
+      <rect x="-130" y="466" width="58" height="14" rx="3" fill="#2E2320"/>
+      <rect x="76" y="452" width="52" height="14" rx="3" fill="#2E2320"/>
+      <rect x="-14" y="440" width="64" height="12" rx="4" fill="#161B1A" stroke="#5FA8D3" stroke-width="1"/>
+      <circle cx="-18" cy="446" r="7" fill="#161B1A" stroke="#5FA8D3" stroke-width="1.5"/>
+      <circle cx="-18" cy="446" r="3" fill="#5FA8D3"/>
+      <rect x="60" y="472" width="22" height="20" rx="3" fill="#2E2320"/>
+      <rect x="-46" y="472" width="22" height="18" rx="3" fill="#2E2320"/>
+      <line x1="-96" y1="470" x2="-96" y2="500" stroke="#8C8578" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- ПОДПИСИ -->
+  <g id="labels">
+    <g id="label-officer">
+      <text x="90" y="792" font-size="26" font-weight="700" letter-spacing="3" fill="#D6E4E0">OFFICER</text>
+      <rect x="90" y="804" width="60" height="3" fill="#C8A24A"/>
+      <text x="90" y="830" font-size="11" letter-spacing="2" fill="#8C8578">КОМАНДИР · AR 1d8</text>
+      <text x="90" y="862" font-size="13" fill="#D6E4E0">Uniform · Move +1</text>
+      <text x="90" y="884" font-size="12" fill="#8C8578">Secondary: Pistol 1d4</text>
+      <text x="90" y="910" font-size="12" fill="#C8A24A">Антенна, планшет, винтовка</text>
+    </g>
+
+    <g id="label-medic">
+      <text x="450" y="792" font-size="26" font-weight="700" letter-spacing="3" fill="#D6E4E0">MEDIC</text>
+      <rect x="450" y="804" width="60" height="3" fill="#D8D5CC"/>
+      <text x="450" y="830" font-size="11" letter-spacing="2" fill="#8C8578">САНИТАР · SMG 1d6</text>
+      <text x="450" y="862" font-size="13" fill="#D6E4E0">Light armor · Лечение +1</text>
+      <text x="450" y="884" font-size="12" fill="#8C8578">Secondary: Medkit 1d4</text>
+      <text x="450" y="910" font-size="12" fill="#D8D5CC">Ранец с крестом, аптечка</text>
+    </g>
+
+    <g id="label-heavy">
+      <text x="810" y="792" font-size="26" font-weight="700" letter-spacing="3" fill="#D6E4E0">HEAVY</text>
+      <rect x="810" y="804" width="60" height="3" fill="#C2622E"/>
+      <text x="810" y="830" font-size="11" letter-spacing="2" fill="#8C8578">ШТУРМ · SHOTGUN 2d6</text>
+      <text x="810" y="862" font-size="13" fill="#D6E4E0">2d6 − distance · Броня +1</text>
+      <text x="810" y="884" font-size="12" fill="#8C8578">Secondary: Pistol 1d4</text>
+      <text x="810" y="910" font-size="12" fill="#C2622E">Наплечники, дробовик, забрало</text>
+    </g>
+
+    <g id="label-sniper">
+      <text x="1170" y="792" font-size="26" font-weight="700" letter-spacing="3" fill="#D6E4E0">SNIPER</text>
+      <rect x="1170" y="804" width="60" height="3" fill="#5FA8D3"/>
+      <text x="1170" y="830" font-size="11" letter-spacing="2" fill="#8C8578">СТРЕЛОК · SR 1d10</text>
+      <text x="1170" y="862" font-size="13" fill="#D6E4E0">Light armor · Урон +1 · reroll</text>
+      <text x="1170" y="884" font-size="12" fill="#8C8578">Secondary: Pistol 1d4</text>
+      <text x="1170" y="910" font-size="12" fill="#5FA8D3">Капюшон, длинная винтовка</text>
+    </g>
+  </g>
+
+  <g id="footer">
+    <text x="80" y="960" font-size="12" fill="#8C8578" opacity="0.6">Блочные заглушки для проверки силуэта. Финальные модели — low-poly, 3–6k.</text>
+    <text x="1520" y="960" font-size="12" letter-spacing="2" fill="#8C8578" opacity="0.6" text-anchor="end">04 / 05</text>
+  </g>
+</svg>

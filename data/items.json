@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "armor": [
+    {
+      "id": "officer_uniform",
+      "name": "Officer uniform",
+      "armor_class": 0,
+      "needs_review": false
+    },
+    {
+      "id": "light_armor",
+      "name": "Light armor",
+      "armor_class": 1,
+      "needs_review": false
+    },
+    {
+      "id": "medium_armor",
+      "name": "Medium armor",
+      "armor_class": 2,
+      "needs_review": false
+    },
+    {
+      "id": "heavy_armor",
+      "name": "Heavy armor",
+      "armor_class": 3,
+      "needs_review": false
+    }
+  ],
+  "quest_items": [
+    {
+      "id": "treasures",
+      "name": "Very expensive treasures",
+      "size": "large",
+      "description": "Из складов магазина; вернуть на корабль.",
+      "needs_review": false
+    },
+    {
+      "id": "fuel",
+      "name": "Fuel for generator",
+      "size": "large",
+      "description": "Из складов в инженерный отсек; включает электричество и открывает двери.",
+      "needs_review": false,
+      "balance": "draft"
+    },
+    {
+      "id": "samples",
+      "name": "Scientific samples and data",
+      "size": "large",
+      "description": "Из лабораторий; вернуть на корабль.",
+      "needs_review": false
+    },
+    {
+      "id": "security_key",
+      "name": "Security key",
+      "size": "small",
+      "description": "Из службы безопасности в командный отсек; открывает связь с базой и отчёт.",
+      "needs_review": false,
+      "balance": "draft"
+    },
+    {
+      "id": "explosives",
+      "name": "Explosives",
+      "size": "small",
+      "description": "С посадочной площадки; взорвать запертую дверь в ангаре.",
+      "needs_review": false,
+      "balance": "draft"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "health_pin",
+      "name": "Health pin",
+      "description": "Пин на шкале здоровья настольной версии; в цифре заменяется полем hp."
+    },
+    {
+      "id": "healing_icon",
+      "name": "Healing icon",
+      "description": "Нельзя вылечить повторно, пока иконка не потеряна; снимается уроном или концом области."
+    },
+    {
+      "id": "stay_crouch_token",
+      "name": "Stay / crouch token",
+      "description": "Отмечает состояние приседа: движение делится на 2, стрельба с преимуществом."
+    },
+    {
+      "id": "prepared_action_token",
+      "name": "Prepared action token",
+      "description": "Отмечает подготовленное действие; тратит и primary, и secondary."
+    },
+    {
+      "id": "current_turn_token",
+      "name": "Current turn token",
+      "description": "Отмечает активного юнита в очереди хода."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "scientist_1",
+      "name": "Scientist 1",
+      "kind": "scientist",
+      "description": "Из научного отсека; следует за выбранным игроком, хотя бы один должен быть возвращён на корабль."
+    },
+    {
+      "id": "scientist_2",
+      "name": "Scientist 2",
+      "kind": "scientist",
+      "description": "Из научного отсека; следует за выбранным игроком, хотя бы один должен быть возвращён на корабль."
+    },
+    {
+      "id": "civilian_1",
+      "name": "Civilian 1",
+      "kind": "civilian",
+      "description": "Из жилого отсека; следует за выбранным игроком, хотя бы один должен быть возвращён."
+    },
+    {
+      "id": "civilian_2",
+      "name": "Civilian 2",
+      "kind": "civilian",
+      "description": "Из жилого отсека; следует за выбранным игроком, хотя бы один должен быть возвращён."
+    }
+  ]
+}

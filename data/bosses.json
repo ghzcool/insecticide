@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "bosses": [
+    {
+      "id": "centipede",
+      "name": "Centipede",
+      "location": "command_module",
+      "base_template": "10hp+ 3d4-- 2/6 → phase2 10hp 3d4++ 2+/6--",
+      "phases": [
+        {
+          "phase": 1,
+          "hp": 12,
+          "armor_class": 2,
+          "move": 6,
+          "attacks": ["claw"]
+        },
+        {
+          "phase": 2,
+          "hp": 10,
+          "armor_class": 3,
+          "move": 4,
+          "attacks": ["claw_x2"]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "queen",
+      "name": "Queen",
+      "location": "laboratories",
+      "base_template": "10hp+ 3d4 2+/6- → phase2 10hp 3d4 2/6",
+      "phases": [
+        {
+          "phase": 1,
+          "hp": 12,
+          "armor_class": 3,
+          "move": 5,
+          "attacks": ["spawn_enemy"]
+        },
+        {
+          "phase": 2,
+          "hp": 10,
+          "armor_class": 2,
+          "move": 6,
+          "attacks": ["venom_bite"]
+        }
+      ],
+      "needs_review": false
+    },
+    {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "location": "rest_zone",
+      "base_template": "10hp 3d4 2+/6- → phase2 10hp- 3d4++ 2/6",
+      "phases": [
+        {
+          "phase": 1,
+          "hp": 10,
+          "armor_class": 3,
+          "move": 5,
+          "attacks": ["venom_bite"]
+        },
+        {
+          "phase": 2,
+          "hp": 8,
+          "armor_class": 2,
+          "move": 6,
+          "attacks": ["claw_x2"]
+        }
+      ],
+      "needs_review": false
+    }
+  ],
+  "hive": {
+    "id": "hive",
+    "name": "Hive",
+    "hp": 10,
+    "armor_class": 0,
+    "move": 0,
+    "spawn_radius": 10,
+    "attacks": ["spawn_enemy"],
+    "needs_review": false
+  }
+}

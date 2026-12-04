@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "enemies": [
+    {
+      "id": "large_cockroach",
+      "name": "Large cockroach",
+      "tier": "small",
+      "hp": 5,
+      "armor_class": 2,
+      "move": 5,
+      "attacks": [
+        "bite"
+      ],
+      "spawning": "spawn",
+      "base_template": "5hp 1d4 1+/5",
+      "needs_review": false
+    },
+    {
+      "id": "large_wasp",
+      "name": "Large wasp",
+      "tier": "small",
+      "hp": 3,
+      "armor_class": 0,
+      "move": 7,
+      "attacks": [
+        "shoot_sting"
+      ],
+      "spawning": "spawn",
+      "base_template": "5hp- 1d4+ 1-/5++",
+      "needs_review": false
+    },
+    {
+      "id": "large_spider",
+      "name": "Large spider",
+      "tier": "small",
+      "hp": 5,
+      "armor_class": 0,
+      "move": 6,
+      "attacks": [
+        "sting"
+      ],
+      "spawning": "spawn",
+      "base_template": "5hp 1d4+ 1-/5+",
+      "needs_review": false
+    },
+    {
+      "id": "large_ant",
+      "name": "Large ant",
+      "tier": "small",
+      "hp": 6,
+      "armor_class": 1,
+      "move": 6,
+      "attacks": [
+        "bite"
+      ],
+      "spawning": "spawn",
+      "base_template": "5hp 1d4 1/5+",
+      "needs_review": false
+    },
+    {
+      "id": "huge_mantis",
+      "name": "Huge mantis",
+      "tier": "large",
+      "hp": 8,
+      "armor_class": 2,
+      "move": 6,
+      "attacks": [
+        "claw"
+      ],
+      "spawning": "found",
+      "base_template": "8hp 1d8 1+/6",
+      "needs_review": false
+    },
+    {
+      "id": "huge_birdeater",
+      "name": "Huge birdeater",
+      "tier": "large",
+      "hp": 10,
+      "armor_class": 0,
+      "move": 5,
+      "attacks": [
+        "venom_bite"
+      ],
+      "spawning": "found",
+      "base_template": "8hp+ 1d8++ 1-/6-",
+      "needs_review": false
+    },
+    {
+      "id": "huge_hornet",
+      "name": "Huge hornet",
+      "tier": "large",
+      "hp": 6,
+      "armor_class": 0,
+      "move": 7,
+      "attacks": [
+        "venom_shoot"
+      ],
+      "spawning": "found",
+      "base_template": "8hp- 1d8++ 1-/6+",
+      "needs_review": false
+    },
+    {
+      "id": "huge_bug",
+      "name": "Huge bug",
+      "tier": "large",
+      "hp": 10,
+      "armor_class": 3,
+      "move": 4,
+      "attacks": [
+        "bite_x2"
+      ],
+      "spawning": "found",
+      "base_template": "8hp+ 1d8 1++/6--",
+      "needs_review": false
+    },
+    {
+      "id": "small_spawner",
+      "name": "Мелкий спавнер",
+      "tier": "small",
+      "hp": 4,
+      "armor_class": 0,
+      "move": 4,
+      "attacks": [
+        "bite"
+      ],
+      "spawning": "found",
+      "spawns": "small",
+      "base_template": "spawner",
+      "needs_review": false
+    },
+    {
+      "id": "medium_spawner",
+      "name": "Средний спавнер",
+      "tier": "large",
+      "hp": 8,
+      "armor_class": 1,
+      "move": 4,
+      "attacks": [
+        "claw"
+      ],
+      "spawning": "found",
+      "spawns": "large",
+      "base_template": "spawner",
+      "needs_review": false
+    }
+  ]
+}

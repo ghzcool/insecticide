@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "combat",
+      "label": "Бой",
+      "params": [
+        {
+          "id": "combat.damage_multiplier",
+          "label": "Множитель урона",
+          "type": "float",
+          "value": 1.0,
+          "min": 0.0,
+          "max": 3.0,
+          "step": 0.05,
+          "scope": "live",
+          "description": "Общий множитель урона после броска; 1.0 — базовый баланс."
+        },
+        {
+          "id": "combat.armor_flat_reduction",
+          "label": "Броня снижает урон",
+          "type": "int",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 1,
+          "scope": "live",
+          "description": "1 — вычитать броню из урона, 0 — не вычитать (для сравнения)."
+        },
+        {
+          "id": "combat.ranged_penalty_per_step",
+          "label": "Штраф за дистанцию",
+          "type": "int",
+          "value": 1,
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "scope": "live",
+          "description": "Сколько урона снимает каждый шаг дистанции у оружия со свойством distance_penalty."
+        },
+        {
+          "id": "combat.dying_heal_amount",
+          "label": "Лечение из «умирает»",
+          "type": "dice",
+          "value": "1d4",
+          "min": null,
+          "max": null,
+          "step": null,
+          "scope": "live",
+          "description": "Сколько здоровья восстанавливает лечение из состояния dying."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "ИИ",
+      "params": [
+        {
+          "id": "ai.weight_damage",
+          "label": "Вес «нанести урон»",
+          "type": "float",
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 0.1,
+          "scope": "live",
+          "description": "Приоритет атаки при выборе действия врага."
+        },
+        {
+          "id": "ai.weight_position",
+          "label": "Вес позиции",
+          "type": "float",
+          "value": 1.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 0.1,
+          "scope": "live",
+          "description": "Приоритет выгодной позиции и укрытия относительно урона."
+        },
+        {
+          "id": "ai.retreat_hp_ratio",
+          "label": "Отступать при HP <",
+          "type": "float",
+          "value": 0.25,
+          "min": 0.0,
+          "max": 1.0,
+          "step": 0.05,
+          "scope": "live",
+          "description": "Доля HP, ниже которой враг предпочитает укрытие."
+        }
+      ]
+    },
+    {
+      "id": "movement",
+      "label": "Движение",
+      "params": [
+        {
+          "id": "movement.player_base",
+          "label": "База движения игрока",
+          "type": "int",
+          "value": 6,
+          "min": 4,
+          "max": 10,
+          "step": 1,
+          "scope": "live",
+          "description": "Из неё вычитается класс брони: 6 − armor_class."
+        },
+        {
+          "id": "movement.crouch_divisor",
+          "label": "Делитель движения в приседе",
+          "type": "int",
+          "value": 2,
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "scope": "live",
+          "description": "Во сколько раз уменьшается движение в состоянии crouched."
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Камера",
+      "params": [
+        {
+          "id": "camera.pitch_deg",
+          "label": "Наклон камеры",
+          "type": "int",
+          "value": 55,
+          "min": 25,
+          "max": 75,
+          "step": 5,
+          "scope": "live",
+          "description": "Угол изометрической камеры. 55° — рабочее значение: больше обзора и читаемые клетки."
+        },
+        {
+          "id": "camera.zoom_min",
+          "label": "Минимальный зум",
+          "type": "float",
+          "value": 0.5,
+          "min": 0.1,
+          "max": 2.0,
+          "step": 0.05,
+          "scope": "live",
+          "description": "Нижняя граница зума изометрической камеры."
+        },
+        {
+          "id": "camera.zoom_max",
+          "label": "Максимальный зум",
+          "type": "float",
+          "value": 2.0,
+          "min": 1.0,
+          "max": 4.0,
+          "step": 0.1,
+          "scope": "live",
+          "description": "Верхняя граница зума изометрической камеры."
+        },
+        {
+          "id": "camera.pan_speed",
+          "label": "Скорость панорамы",
+          "type": "float",
+          "value": 1.0,
+          "min": 0.1,
+          "max": 5.0,
+          "step": 0.1,
+          "scope": "live",
+          "description": "Скорость движения камеры краем экрана и WASD."
+        }
+      ]
+    }
+  ]
+}

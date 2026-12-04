@@ -1,0 +1,42 @@
+{
+  "id": "example_warehouse",
+  "zone": "warehouses",
+  "size": [12, 10],
+  "terrain": [
+    "############",
+    "#..........#",
+    "#..##......#",
+    "#..##..##..#",
+    "#......##..#",
+    "#..........#",
+    "#..####....#",
+    "#..........#",
+    "#..##...#..#",
+    "#####D######"
+  ],
+  "props": [
+    { "cell": [5, 2], "type": "cover_low" },
+    { "cell": [6, 2], "type": "cover_low" },
+    { "cell": [1, 5], "type": "crate" },
+    { "cell": [9, 6], "type": "console" },
+    { "cell": [10, 7], "type": "generator" },
+    { "cell": [4, 7], "type": "cover_low" },
+    { "cell": [6, 4], "type": "crate" }
+  ],
+  "markers": {
+    "player_start": [[1, 7], [2, 7], [1, 8], [2, 8]],
+    "enemy_spawns": [[9, 1], [10, 4], [8, 7]],
+    "loot_large": [[4, 1], [9, 5]],
+    "loot_small": [[5, 4]],
+    "hive": [[10, 1]],
+    "exit": [[5, 8]]
+  },
+  "zones": [
+    { "id": "storage_zone", "cells": [[1, 4], [4, 5]] },
+    { "id": "generator_room", "cells": [[8, 6], [10, 7]] }
+  ],
+  "links": {
+    "requires_item": null,
+    "next": null
+  }
+}

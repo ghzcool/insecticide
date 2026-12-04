@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "weapons.schema.json",
+  "title": "Weapons and secondary equipment",
+  "type": "object",
+  "required": ["version", "weapons"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "weapons": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/weapon" }
+    }
+  },
+  "definitions": {
+    "dice": {
+      "type": ["string", "null"],
+      "pattern": "^[1-9][0-9]*d[1-9][0-9]*(?:[+-][0-9]+)?$"
+    },
+    "weapon": {
+      "type": "object",
+      "required": ["id", "name", "slot", "damage", "range", "properties", "consumable", "needs_review"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "slot": { "enum": ["primary", "secondary"] },
+        "damage": { "$ref": "#/definitions/dice" },
+        "range": { "enum": ["self", "melee", "ranged"] },
+        "properties": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "shoot_again",
+              "distance_penalty",
+              "reroll",
+              "heal",
+              "healing_icon",
+              "throw",
+              "aoe",
+              "delayed_activation",
+              "armor_bonus"
+            ]
+          }
+        },
+        "consumable": { "type": "boolean" },
+        "acquisition": { "enum": ["starting", "loot_box", "quest", "shop"] },
+        "needs_review": { "type": "boolean" },
+        "balance": { "enum": ["draft", "final"] },
+        "heal": { "$ref": "#/definitions/dice" },
+        "throw_distance": { "$ref": "#/definitions/dice" },
+        "aoe_radius": { "type": "integer", "minimum": 0 },
+        "armor_bonus": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

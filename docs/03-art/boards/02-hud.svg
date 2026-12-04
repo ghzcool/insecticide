@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     font-family="Segoe UI, Arial, sans-serif" shape-rendering="geometricPrecision">
+  <title>INSECTICIDE — боевой экран</title>
+  <desc>Макет игрового кадра: изометрический пол, два бойца за укрытием, враг-таракан,
+        панель отряда, очередь инициативы, панель действий и карточка предпросмотра выстрела.</desc>
+
+  <defs>
+    <pattern id="isoFloor" width="96" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 24 L48 0 L96 24 L48 48 Z" fill="none" stroke="#3A443F" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <clipPath id="floorClip">
+      <polygon points="800,250 1240,470 800,690 360,470"/>
+    </clipPath>
+    <linearGradient id="coldWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D6E4E0" stop-opacity="0.10"/>
+      <stop offset="0.6" stop-color="#D6E4E0" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#D6E4E0" stop-opacity="0"/>
+    </linearGradient>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#F2A03D"/>
+    </marker>
+  </defs>
+
+  <!-- ФОН -->
+  <g id="bg">
+    <rect width="1600" height="900" fill="#14181A"/>
+    <rect x="12" y="12" width="1576" height="876" fill="none" stroke="#4A5450" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- СЦЕНА: ПОЛ -->
+  <g id="scene-floor">
+    <polygon points="800,250 1240,470 800,690 360,470" fill="#1B2220"/>
+    <g clip-path="url(#floorClip)">
+      <rect x="360" y="250" width="880" height="440" fill="url(#isoFloor)"/>
+      <polygon points="800,250 1240,470 800,690 360,470" fill="url(#coldWash)"/>
+      <!-- подсветка доступных клеток -->
+      <polygon points="720,496 768,520 720,544 672,520" fill="#5FA8D3" opacity="0.12"/>
+      <polygon points="768,520 816,544 768,568 720,544" fill="#5FA8D3" opacity="0.10"/>
+      <polygon points="672,544 720,568 672,592 624,568" fill="#5FA8D3" opacity="0.08"/>
+      <polygon points="720,568 768,592 720,616 672,592" fill="#5FA8D3" opacity="0.06"/>
+    </g>
+    <polygon points="800,250 1240,470 800,690 360,470" fill="none" stroke="#4A5450" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- СЦЕНА: ЮНИТЫ -->
+  <g id="scene-units">
+    <!-- Medic -->
+    <g id="unit-medic">
+      <ellipse cx="838" cy="548" rx="28" ry="9" fill="#000000" opacity="0.4"/>
+      <rect x="816" y="460" width="44" height="86" rx="18" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+      <rect x="820" y="476" width="10" height="40" fill="#5FA8D3" opacity="0.85"/>
+      <circle cx="838" cy="446" r="17" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+      <rect x="824" y="439" width="28" height="8" rx="2" fill="#5FA8D3" opacity="0.7"/>
+      <rect x="810" y="468" width="12" height="9" rx="2" fill="#4A5450"/>
+      <rect x="854" y="468" width="12" height="9" rx="2" fill="#4A5450"/>
+    </g>
+
+    <!-- Officer (выбран) -->
+    <g id="unit-officer">
+      <ellipse cx="762" cy="556" rx="30" ry="10" fill="#000000" opacity="0.45"/>
+      <rect x="740" y="468" width="44" height="88" rx="18" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+      <rect x="744" y="484" width="10" height="42" fill="#F2A03D"/>
+      <circle cx="762" cy="454" r="17" fill="#2E2320" stroke="#4A5450" stroke-width="1.5"/>
+      <rect x="748" y="447" width="28" height="8" rx="2" fill="#F2A03D" opacity="0.9"/>
+      <rect x="734" y="476" width="12" height="9" rx="2" fill="#4A5450"/>
+      <rect x="778" y="476" width="12" height="9" rx="2" fill="#4A5450"/>
+      <!-- маркер выбранного -->
+      <path d="M754 412 L770 412 L762 424 Z" fill="#F2A03D"/>
+      <rect x="748" y="404" width="28" height="6" rx="2" fill="#F2A03D" opacity="0.35"/>
+    </g>
+  </g>
+
+  <!-- СЦЕНА: УКРЫТИЕ -->
+  <g id="scene-cover">
+    <polygon points="710,565 800,610 800,682 710,637" fill="#4A5450"/>
+    <polygon points="710,565 800,610 800,682 710,637" fill="#161B1A" opacity="0.25"/>
+    <polygon points="800,610 890,565 890,637 800,682" fill="#4A5450"/>
+    <polygon points="800,610 890,565 890,637 800,682" fill="#161B1A" opacity="0.5"/>
+    <polygon points="800,520 890,565 800,610 710,565" fill="#4A5450"/>
+    <polygon points="800,520 890,565 800,610 710,565" fill="#D6E4E0" opacity="0.06"/>
+    <polygon points="800,610 890,565 890,637 800,682" fill="none" stroke="#161B1A" stroke-width="2"/>
+    <polygon points="710,565 800,610 800,682 710,637" fill="none" stroke="#161B1A" stroke-width="2"/>
+    <polygon points="800,520 890,565 800,610 710,565" fill="none" stroke="#161B1A" stroke-width="2"/>
+    <!-- жёлтая разметка -->
+    <polygon points="800,622 878,583 878,592 800,631" fill="#F2A03D" opacity="0.8"/>
+    <polygon points="734,577 762,563 770,567 742,581" fill="#F2A03D" opacity="0.55"/>
+  </g>
+
+  <!-- СЦЕНА: ВРАГ -->
+  <g id="scene-enemy">
+    <ellipse cx="1044" cy="548" rx="88" ry="20" fill="#000000" opacity="0.45"/>
+    <g transform="translate(1040,430) rotate(-14)">
+      <!-- ноги -->
+      <g stroke="#2E2320" stroke-width="6" stroke-linecap="round" fill="none">
+        <path d="M-50 25 L-70 70 L-88 86"/>
+        <path d="M-20 32 L-24 80 L-36 100"/>
+        <path d="M10 34 L6 84 L0 104"/>
+        <path d="M-30 -30 L-18 -78 L-6 -96"/>
+        <path d="M0 -36 L18 -84 L34 -100"/>
+        <path d="M30 -30 L58 -70 L76 -84"/>
+      </g>
+      <!-- тело -->
+      <ellipse cx="0" cy="0" rx="72" ry="40" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+      <ellipse cx="-6" cy="-8" rx="52" ry="24" fill="#B07A3C" opacity="0.12"/>
+      <path d="M-40 -30 Q0 -44 42 -30" fill="none" stroke="#B07A3C" stroke-width="1.5" opacity="0.45"/>
+      <path d="M-44 6 Q0 -6 46 4" fill="none" stroke="#B07A3C" stroke-width="1" opacity="0.3"/>
+      <!-- голова -->
+      <ellipse cx="78" cy="-16" rx="26" ry="22" fill="#2E2320" stroke="#B07A3C" stroke-width="1.5" stroke-opacity="0.5"/>
+      <circle cx="88" cy="-24" r="3" fill="#D64533"/>
+      <circle cx="90" cy="-8" r="3" fill="#D64533"/>
+      <!-- усы -->
+      <g stroke="#B07A3C" stroke-width="2" fill="none" opacity="0.8">
+        <path d="M94 -30 Q132 -66 166 -80"/>
+        <path d="M90 -4 Q130 -8 164 3"/>
+      </g>
+    </g>
+    <text x="1096" y="352" font-size="56" font-weight="700" fill="#D64533"
+          stroke="#14181A" stroke-width="5" paint-order="stroke">6</text>
+  </g>
+
+  <!-- ЛИНИЯ ПРЕДПРОСМОТРА -->
+  <g id="shot-line">
+    <line x1="772" y1="470" x2="1024" y2="418" stroke="#F2A03D" stroke-width="1.5"
+          stroke-dasharray="6 6" opacity="0.6" marker-end="url(#arrowAmber)"/>
+    <text x="896" y="430" font-size="9" letter-spacing="2" fill="#F2A03D" opacity="0.85">ЛИНИЯ ОГНЯ</text>
+  </g>
+
+  <!-- ПАНЕЛЬ ОТРЯДА -->
+  <g id="squad-panel">
+    <rect x="24" y="88" width="320" height="480" fill="#161B1A" opacity="0.94" stroke="#4A5450" stroke-width="1"/>
+    <rect x="24" y="88" width="320" height="36" fill="#4A5450" opacity="0.25"/>
+    <text x="40" y="112" font-size="11" font-weight="700" letter-spacing="2.6" fill="#D6E4E0">ОТРЯД</text>
+    <text x="324" y="112" font-size="10" letter-spacing="1" fill="#8C8578" text-anchor="end">4 / 4</text>
+
+    <g id="row-officer">
+      <rect x="24" y="124" width="4" height="104" fill="#5FA8D3"/>
+      <rect x="40" y="144" width="56" height="56" rx="4" fill="#4A5450" opacity="0.35" stroke="#4A5450"/>
+      <text x="68" y="182" font-size="24" font-weight="700" fill="#D6E4E0" text-anchor="middle">O</text>
+      <text x="108" y="162" font-size="15" font-weight="600" fill="#D6E4E0">Officer</text>
+      <text x="324" y="162" font-size="9" letter-spacing="1" fill="#8C8578" text-anchor="end">AR · UNIFORM</text>
+      <g>
+        <rect x="108" y="174" width="15" height="10" fill="#5FA8D3"/><rect x="126" y="174" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="144" y="174" width="15" height="10" fill="#5FA8D3"/><rect x="162" y="174" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="180" y="174" width="15" height="10" fill="#5FA8D3"/><rect x="198" y="174" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="216" y="174" width="15" height="10" fill="#5FA8D3"/><rect x="234" y="174" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="252" y="174" width="15" height="10" fill="#5FA8D3"/><rect x="270" y="174" width="15" height="10" fill="#5FA8D3"/>
+      </g>
+      <text x="324" y="183" font-size="9" fill="#8C8578" text-anchor="end">10/10</text>
+      <text x="108" y="204" font-size="8" letter-spacing="1" fill="#8C8578">БРОНЯ</text>
+      <rect x="152" y="197" width="10" height="8" fill="#8C8578"/>
+      <rect x="166" y="197" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="180" y="197" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="194" y="197" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <line x1="40" y1="228" x2="324" y2="228" stroke="#4A5450" stroke-width="1" opacity="0.5"/>
+    </g>
+
+    <g id="row-medic">
+      <rect x="24" y="236" width="4" height="104" fill="#5FA8D3"/>
+      <rect x="40" y="256" width="56" height="56" rx="4" fill="#4A5450" opacity="0.35" stroke="#4A5450"/>
+      <text x="68" y="294" font-size="24" font-weight="700" fill="#D6E4E0" text-anchor="middle">M</text>
+      <text x="108" y="274" font-size="15" font-weight="600" fill="#D6E4E0">Medic</text>
+      <text x="324" y="274" font-size="9" letter-spacing="1" fill="#8C8578" text-anchor="end">SMG · LIGHT</text>
+      <g>
+        <rect x="108" y="286" width="15" height="10" fill="#F2A03D"/><rect x="126" y="286" width="15" height="10" fill="#F2A03D"/>
+        <rect x="144" y="286" width="15" height="10" fill="#F2A03D"/><rect x="162" y="286" width="15" height="10" fill="#F2A03D"/>
+        <rect x="180" y="286" width="15" height="10" fill="#F2A03D"/><rect x="198" y="286" width="15" height="10" fill="#F2A03D"/>
+        <rect x="216" y="286" width="15" height="10" fill="#F2A03D"/><rect x="234" y="286" width="15" height="10" fill="#2E2320" stroke="#4A5450" stroke-width="0.5"/>
+        <rect x="252" y="286" width="15" height="10" fill="#2E2320" stroke="#4A5450" stroke-width="0.5"/><rect x="270" y="286" width="15" height="10" fill="#2E2320" stroke="#4A5450" stroke-width="0.5"/>
+      </g>
+      <text x="324" y="295" font-size="9" fill="#F2A03D" text-anchor="end">7/10</text>
+      <text x="108" y="316" font-size="8" letter-spacing="1" fill="#8C8578">БРОНЯ</text>
+      <rect x="152" y="309" width="10" height="8" fill="#8C8578"/>
+      <rect x="166" y="309" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="180" y="309" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="194" y="309" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <line x1="40" y1="340" x2="324" y2="340" stroke="#4A5450" stroke-width="1" opacity="0.5"/>
+    </g>
+
+    <g id="row-heavy">
+      <rect x="24" y="348" width="4" height="104" fill="#5FA8D3"/>
+      <rect x="40" y="368" width="56" height="56" rx="4" fill="#4A5450" opacity="0.35" stroke="#4A5450"/>
+      <text x="68" y="406" font-size="24" font-weight="700" fill="#D6E4E0" text-anchor="middle">H</text>
+      <text x="108" y="386" font-size="15" font-weight="600" fill="#D6E4E0">Heavy</text>
+      <text x="324" y="386" font-size="9" letter-spacing="1" fill="#8C8578" text-anchor="end">SG · LIGHT</text>
+      <g>
+        <rect x="108" y="398" width="15" height="10" fill="#5FA8D3"/><rect x="126" y="398" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="144" y="398" width="15" height="10" fill="#5FA8D3"/><rect x="162" y="398" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="180" y="398" width="15" height="10" fill="#5FA8D3"/><rect x="198" y="398" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="216" y="398" width="15" height="10" fill="#5FA8D3"/><rect x="234" y="398" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="252" y="398" width="15" height="10" fill="#5FA8D3"/><rect x="270" y="398" width="15" height="10" fill="#5FA8D3"/>
+      </g>
+      <text x="324" y="407" font-size="9" fill="#8C8578" text-anchor="end">10/10</text>
+      <text x="108" y="428" font-size="8" letter-spacing="1" fill="#8C8578">БРОНЯ</text>
+      <rect x="152" y="421" width="10" height="8" fill="#8C8578"/>
+      <rect x="166" y="421" width="10" height="8" fill="#8C8578"/>
+      <rect x="180" y="421" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="194" y="421" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <line x1="40" y1="452" x2="324" y2="452" stroke="#4A5450" stroke-width="1" opacity="0.5"/>
+    </g>
+
+    <g id="row-sniper">
+      <rect x="24" y="460" width="4" height="104" fill="#5FA8D3"/>
+      <rect x="40" y="480" width="56" height="56" rx="4" fill="#4A5450" opacity="0.35" stroke="#4A5450"/>
+      <text x="68" y="518" font-size="24" font-weight="700" fill="#D6E4E0" text-anchor="middle">S</text>
+      <text x="108" y="498" font-size="15" font-weight="600" fill="#D6E4E0">Sniper</text>
+      <text x="324" y="498" font-size="9" letter-spacing="1" fill="#8C8578" text-anchor="end">SR · LIGHT</text>
+      <g>
+        <rect x="108" y="510" width="15" height="10" fill="#5FA8D3"/><rect x="126" y="510" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="144" y="510" width="15" height="10" fill="#5FA8D3"/><rect x="162" y="510" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="180" y="510" width="15" height="10" fill="#5FA8D3"/><rect x="198" y="510" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="216" y="510" width="15" height="10" fill="#5FA8D3"/><rect x="234" y="510" width="15" height="10" fill="#5FA8D3"/>
+        <rect x="252" y="510" width="15" height="10" fill="#5FA8D3"/><rect x="270" y="510" width="15" height="10" fill="#2E2320" stroke="#4A5450" stroke-width="0.5"/>
+      </g>
+      <text x="324" y="519" font-size="9" fill="#8C8578" text-anchor="end">9/10</text>
+      <text x="108" y="540" font-size="8" letter-spacing="1" fill="#8C8578">БРОНЯ</text>
+      <rect x="152" y="533" width="10" height="8" fill="#8C8578"/>
+      <rect x="166" y="533" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="180" y="533" width="10" height="8" fill="none" stroke="#4A5450"/>
+      <rect x="194" y="533" width="10" height="8" fill="none" stroke="#4A5450"/>
+    </g>
+  </g>
+
+  <!-- ОЧЕРЕДЬ ИНИЦИАТИВЫ -->
+  <g id="initiative">
+    <rect x="616" y="20" width="368" height="72" fill="#161B1A" opacity="0.94" stroke="#4A5450"/>
+
+    <g id="queue-1-active">
+      <rect x="636" y="28" width="56" height="56" rx="4" fill="#F2A03D" opacity="0.16" stroke="#F2A03D" stroke-width="2"/>
+      <circle cx="664" cy="52" r="11" fill="#F2A03D" opacity="0.9"/>
+      <path d="M646 76 L646 66 Q664 56 682 66 L682 76 Z" fill="#F2A03D" opacity="0.9"/>
+      <text x="640" y="42" font-size="8" fill="#F2A03D">1</text>
+    </g>
+
+    <g id="queue-2">
+      <rect x="704" y="28" width="56" height="56" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <circle cx="732" cy="52" r="11" fill="#8C8578" opacity="0.7"/>
+      <path d="M714 76 L714 66 Q732 56 750 66 L750 76 Z" fill="#8C8578" opacity="0.6"/>
+      <text x="708" y="42" font-size="8" fill="#4A5450">2</text>
+    </g>
+
+    <g id="queue-3">
+      <rect x="772" y="28" width="56" height="56" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <circle cx="800" cy="52" r="11" fill="#8C8578" opacity="0.7"/>
+      <path d="M782 76 L782 66 Q800 56 818 66 L818 76 Z" fill="#8C8578" opacity="0.6"/>
+      <text x="776" y="42" font-size="8" fill="#4A5450">3</text>
+    </g>
+
+    <g id="queue-4">
+      <rect x="840" y="28" width="56" height="56" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <circle cx="868" cy="52" r="11" fill="#8C8578" opacity="0.7"/>
+      <path d="M850 76 L850 66 Q868 56 886 66 L886 76 Z" fill="#8C8578" opacity="0.6"/>
+      <text x="844" y="42" font-size="8" fill="#4A5450">4</text>
+    </g>
+
+    <g id="queue-5-enemy">
+      <rect x="908" y="28" width="56" height="56" rx="4" fill="#D64533" opacity="0.10" stroke="#D64533" stroke-opacity="0.6"/>
+      <ellipse cx="936" cy="58" rx="16" ry="10" fill="#D64533" opacity="0.8"/>
+      <circle cx="950" cy="52" r="6" fill="#D64533" opacity="0.9"/>
+      <path d="M952 48 L968 36 M950 56 L966 58" stroke="#D64533" stroke-width="1.5" opacity="0.8" fill="none"/>
+      <text x="912" y="42" font-size="8" fill="#D64533" opacity="0.8">5</text>
+    </g>
+
+    <text x="800" y="110" font-size="9" letter-spacing="3" fill="#8C8578" text-anchor="middle">ОЧЕРЕДЬ ХОДА</text>
+  </g>
+
+  <!-- ПАНЕЛЬ ДЕЙСТВИЙ -->
+  <g id="actions">
+    <text x="404" y="766" font-size="9" letter-spacing="3" fill="#8C8578">ДЕЙСТВИЯ</text>
+    <rect x="360" y="776" width="560" height="104" fill="#161B1A" opacity="0.94" stroke="#4A5450"/>
+
+    <g id="action-primary">
+      <rect x="404" y="788" width="72" height="72" rx="4" fill="#F2A03D" opacity="0.10" stroke="#F2A03D" stroke-width="2"/>
+      <text x="440" y="836" font-size="30" font-weight="700" fill="#F2A03D" text-anchor="middle">1</text>
+      <text x="440" y="876" font-size="12" fill="#D6E4E0" text-anchor="middle">Primary</text>
+    </g>
+
+    <g id="action-secondary">
+      <rect x="504" y="788" width="72" height="72" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <text x="540" y="836" font-size="30" font-weight="700" fill="#D6E4E0" text-anchor="middle">2</text>
+      <text x="540" y="876" font-size="12" fill="#D6E4E0" text-anchor="middle">Secondary</text>
+    </g>
+
+    <g id="action-crouch">
+      <rect x="604" y="788" width="72" height="72" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <text x="640" y="836" font-size="30" font-weight="700" fill="#D6E4E0" text-anchor="middle">C</text>
+      <text x="640" y="876" font-size="12" fill="#D6E4E0" text-anchor="middle">Присед</text>
+    </g>
+
+    <g id="action-overwatch">
+      <rect x="704" y="788" width="72" height="72" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <text x="740" y="836" font-size="30" font-weight="700" fill="#F2A03D" text-anchor="middle">Q</text>
+      <text x="740" y="876" font-size="11" fill="#D6E4E0" text-anchor="middle">Подготовка</text>
+    </g>
+
+    <g id="action-endturn">
+      <rect x="804" y="788" width="72" height="72" rx="4" fill="#1C2221" stroke="#4A5450"/>
+      <text x="840" y="830" font-size="12" font-weight="700" fill="#D6E4E0" text-anchor="middle">ПРОБЕЛ</text>
+      <text x="840" y="876" font-size="11" fill="#D6E4E0" text-anchor="middle">Конец хода</text>
+    </g>
+  </g>
+
+  <!-- КАРТОЧКА ПРЕДПРОСМОТРА -->
+  <g id="preview-card">
+    <rect x="1232" y="340" width="344" height="404" fill="#161B1A" opacity="0.96" stroke="#4A5450"/>
+    <rect x="1232" y="340" width="72" height="3" fill="#F2A03D"/>
+    <text x="1256" y="376" font-size="10" font-weight="700" letter-spacing="2.2" fill="#8C8578">ПРЕДПРОСМОТР</text>
+    <text x="1552" y="376" font-size="10" letter-spacing="1" fill="#4A5450" text-anchor="end">01</text>
+    <line x1="1256" y1="392" x2="1552" y2="392" stroke="#4A5450" opacity="0.6"/>
+
+    <text x="1256" y="430" font-size="21" font-weight="600" fill="#D6E4E0">Assault rifle</text>
+    <text x="1256" y="458" font-size="14" fill="#8C8578">→ Large cockroach</text>
+    <line x1="1256" y1="480" x2="1552" y2="480" stroke="#4A5450" opacity="0.6"/>
+
+    <text x="1256" y="514" font-size="13" fill="#8C8578">Урон</text>
+    <text x="1552" y="518" font-size="22" font-weight="700" fill="#F2A03D" text-anchor="end">6</text>
+    <text x="1256" y="550" font-size="13" fill="#8C8578">Броня</text>
+    <text x="1552" y="554" font-size="22" font-weight="700" fill="#D6E4E0" text-anchor="end">2</text>
+    <text x="1256" y="586" font-size="13" fill="#8C8578">Помеха</text>
+    <text x="1552" y="590" font-size="12" fill="#D64533" text-anchor="end">цель в укрытии</text>
+    <line x1="1256" y1="612" x2="1552" y2="612" stroke="#4A5450" opacity="0.6"/>
+
+    <rect x="1256" y="636" width="296" height="52" rx="4" fill="#F2A03D"/>
+    <text x="1404" y="669" font-size="16" font-weight="700" letter-spacing="2" fill="#16181A" text-anchor="middle">ОГОНЬ</text>
+    <text x="1404" y="716" font-size="10" letter-spacing="2" fill="#8C8578" text-anchor="middle">ЛКМ · 1</text>
+  </g>
+
+  <!-- ВЫНОСКИ -->
+  <g id="callouts">
+    <g id="callout-cover">
+      <line x1="926" y1="648" x2="892" y2="618" stroke="#8C8578" stroke-width="1"/>
+      <circle cx="892" cy="618" r="2.5" fill="#F2A03D"/>
+      <rect x="928" y="634" width="96" height="22" fill="#14181A" opacity="0.9"/>
+      <text x="938" y="649" font-size="10" letter-spacing="2" fill="#D6E4E0">УКРЫТИЕ</text>
+    </g>
+
+    <g id="callout-enemy">
+      <line x1="1146" y1="312" x2="1118" y2="344" stroke="#8C8578" stroke-width="1"/>
+      <circle cx="1118" cy="344" r="2.5" fill="#D64533"/>
+      <rect x="1148" y="298" width="56" height="20" fill="#14181A" opacity="0.9"/>
+      <text x="1156" y="312" font-size="10" letter-spacing="2" fill="#D64533">ВРАГ</text>
+    </g>
+
+    <g id="callout-ally">
+      <line x1="650" y1="624" x2="740" y2="556" stroke="#8C8578" stroke-width="1"/>
+      <circle cx="740" cy="556" r="2.5" fill="#5FA8D3"/>
+      <rect x="592" y="612" width="56" height="20" fill="#14181A" opacity="0.9"/>
+      <text x="600" y="626" font-size="10" letter-spacing="2" fill="#5FA8D3">СВОЙ</text>
+    </g>
+  </g>
+
+  <!-- СЛУЖЕБНАЯ ШАПКА -->
+  <g id="screen-meta">
+    <text x="24" y="40" font-size="10" letter-spacing="2.5" fill="#8C8578">ЗОНА: СКЛАДЫ · СЕКТОР B2</text>
+    <text x="24" y="62" font-size="10" letter-spacing="2.5" fill="#8C8578" opacity="0.6">ХОД 3 · ИНИЦИАТИВА: OFFICER</text>
+    <text x="1576" y="40" font-size="10" letter-spacing="2" fill="#4A5450" text-anchor="end">ESC — ПАУЗА</text>
+  </g>
+</svg>
