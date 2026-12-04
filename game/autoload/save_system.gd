@@ -69,6 +69,8 @@ func apply_to(state: SimState, data: Dictionary) -> void:
 			"prepared": row.get("prepared", {}),
 		"items": row.get("items", []),
 		}
+		if u.get("is_hive", false):
+			u.active = true
 		state.units[u.id] = u
 	state.order.clear()
 	for row in data.get("units", []):

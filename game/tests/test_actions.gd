@@ -468,3 +468,29 @@ func run(t) -> void:
 	p36.cell = Vector2i(3, 1)
 	t.eq(s36.unit_at(Vector2i(3, 1)), p36.id, "живой юнит приоритетнее трупа на клетке")
 	t.eq(s36.unit_at(Vector2i(3, 1), false), p36.id, "без учёта трупов находится живой")
+
+	t.begin("enemies/hive_spawn_surrounded")
+	var db37 := _db()
+	var def37 := {
+		"id": "t37", "seed": 4, "size": [7, 6],
+		"terrain": ["#######", "#.....#", "#.....#", "#.....#", "#.....#", "#######"],
+		"markers": {
+			"player_start": [[5, 1], [5, 2], [5, 3], [5, 4]],
+			"enemy_spawns": [],
+			"enemy_kinds": [],
+			"hive": [[2, 2]],
+		},
+	}
+	var s37 := SimState.from_map(def37, db37.units, db37.enemies, db37.weapons, db37.attacks)
+	var hive37: Dictionary = s37.units["hive_0"]
+	hive37.active = false
+	s37.units["officer"].cell = Vector2i(3, 2)
+	s37.units["medic"].cell = Vector2i(2, 1)
+	s37.units["heavy"].cell = Vector2i(2, 3)
+	s37.units["sniper"].cell = Vector2i(1, 2)
+	s37.current = s37.order.find("hive_0")
+	s37.begin_turn()
+	var before37 := s37.units.size()
+	s37.run_enemy_turn(true)
+	t.ok(s37.units.size() > before37, "улей спавнит, даже когда соседние клетки заняты")
+	t.eq(bool(hive37.active), true, "улей активен в свой ход")

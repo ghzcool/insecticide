@@ -457,17 +457,44 @@ func select_unit(unit_id: String) -> bool:
 	return true
 
 
+## Ближайшая свободная клетка вокруг улья: сначала соседние, затем дальше по проходимым.
+## Трупы не считаются занятыми.
+func _spawn_spot(origin: Vector2i) -> Vector2i:
+	var q: Array[Vector2i] = [origin]
+	var seen := {origin: true}
+	while not q.is_empty():
+		var c: Vector2i = q.pop_front()
+		if c != origin and grid.is_walkable(c) and unit_at(c, false) == "":
+			return c
+		for n in grid.neighbors(c):
+			if seen.has(n):
+				continue
+			seen[n] = true
+			q.append(n)
+	# Запасной вариант: улей стоит в изолированной клетке — берём ближайшую
+	# свободную проходимую клетку на карте.
+	var best := Vector2i(-1, -1)
+	var best_dist := 99999
+	for y in grid.height:
+		for x in grid.width:
+			var c2 := Vector2i(x, y)
+			if not grid.is_walkable(c2) or unit_at(c2, false) != "":
+				continue
+			var d := absi(c2.x - origin.x) + absi(c2.y - origin.y)
+			if d < best_dist:
+				best_dist = d
+				best = c2
+	return best
+
+
 func _hive_spawn(hive_id: String) -> String:
 	var h: Dictionary = units.get(hive_id, {})
 	if h.is_empty() or h.hp <= 0:
 		return ""
 	var pool := ["large_cockroach", "large_wasp", "large_spider", "large_ant"]
-	var spot := Vector2i(-1, -1)
-	for n in grid.neighbors(h.cell):
-		if unit_at(n) == "" and grid.is_walkable(n):
-			spot = n
-			break
+	var spot := _spawn_spot(h.cell)
 	if spot == Vector2i(-1, -1):
+		logged.emit("Улью некуда выводить врага")
 		return ""
 	var kind: String = pool[rng.randi_range(0, pool.size() - 1)]
 	var eid := "spawn_%d_%d" % [turn_count, units.size()]
@@ -571,6 +598,9 @@ func _reset_players() -> void:
 		pass
 	if rounds_started > 1:
 		_spawner_spawn()
+	for id in units:
+		if units[id].get("is_hive", false) and int(units[id].get("hp", 0)) > 0:
+			units[id].active = true
 	for id in units:
 		var u: Dictionary = units[id]
 		if u.team != "player":
@@ -957,6 +987,7 @@ func run_enemy_turn(auto_end: bool = true) -> void:
 		end_turn()
 		return
 	if e.get("is_hive", false):
+		e.active = true
 		_hive_spawn(e.id)
 		if auto_end:
 			end_turn()

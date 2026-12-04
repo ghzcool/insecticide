@@ -440,7 +440,7 @@ func _run_enemies_if_needed() -> void:
 
 func _run_enemies() -> void:
 	var guard := 0
-	while state != null and state.phase == "combat" and state.current_unit().get("team", "") == "enemy" and guard < 40:
+	while state != null and state.phase == "combat" and state.current_unit().get("team", "") == "enemy" and guard < 200:
 		guard += 1
 		var eid: String = state.current_unit().id
 		last_path.erase(eid)
