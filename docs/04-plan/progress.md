@@ -29,6 +29,8 @@
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest
 ```
 
+CI (`.github/workflows/tests.yml`) на каждый push проверяет данные валидатором и прогоняет `run_tests.gd` на Linux-сборке Godot 4.7.2.
+
 Автобой: `--headless --path game --script res://tools/sim_battle.gd`.
 
 ## Известные долги
