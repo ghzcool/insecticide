@@ -138,7 +138,11 @@ static func from_map(def: Dictionary, units_db: Dictionary, enemies_db: Dictiona
 			"active": str(enemy.get("tier", "small")) != "large",
 		})
 
-	for cell in def.get("markers", {}).get("extraction", []):
+	var exit_cells: Array = def.get("markers", {}).get("exit", [])
+	var extraction_cells: Array = def.get("markers", {}).get("extraction", [])
+	if extraction_cells.is_empty():
+		extraction_cells = exit_cells
+	for cell in extraction_cells:
 		s.extraction.append(Vector2i(int(cell[0]), int(cell[1])))
 	for cell in s.grid.props:
 		var kind := str(s.grid.props[cell])
@@ -528,6 +532,20 @@ func _activate_by_sight() -> void:
 				break
 
 
+## Игрок проходит по клеткам пути: враг просыпается, если видел его в любой момент,
+## даже если к концу хода игрок вышел из поля зрения.
+func _activate_by_path(player: Dictionary, path: Array[Vector2i]) -> void:
+	for id in units:
+		var e: Dictionary = units[id]
+		if e.get("team", "") != "enemy" or e.get("active", true) or e.hp <= 0:
+			continue
+		for c in path:
+			if Combat.distance(e.cell, c) <= 10 and LineOfSight.visible(grid, e.cell, c):
+				e.active = true
+				logged.emit("%s замечает отряд" % e.name)
+				break
+
+
 func _activate_by_sound(cell: Vector2i, radius: int) -> void:
 	radius = maxi(1, radius)
 	for id in units:
@@ -629,7 +647,7 @@ func move_unit(unit_id: String, target: Vector2i) -> bool:
 	u.move_left = int(u.move_left) - steps
 	dash_active = false
 	u.cell = target
-	_activate_by_sight()
+	_activate_by_path(u, path)
 	unit_moved.emit(unit_id, path)
 	_check_extraction()
 	return true
@@ -1036,6 +1054,8 @@ func _check_end() -> void:
 		phase = "victory"
 		battle_over.emit(true)
 		logged.emit("Все враги уничтожены")
+	else:
+		_check_extraction()
 
 
 func end_player_turn() -> void:

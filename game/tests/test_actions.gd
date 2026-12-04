@@ -417,3 +417,32 @@ func run(t) -> void:
 	s31.begin_turn()
 	s31.run_enemy_turn(true)
 	t.ok(e31.cell != start31, "враг подходит к игроку, окружённому союзниками")
+
+	t.begin("extraction/exit_fallback")
+	var db33 := _db()
+	var def33 := {
+		"id": "ex", "seed": 1, "size": [6, 4],
+		"terrain": ["######", "#....#", "#....#", "######"],
+		"markers": {
+			"player_start": [[1, 1], [2, 1], [3, 1], [4, 1]],
+			"enemy_spawns": [[5, 2]],
+			"enemy_kinds": ["large_cockroach"],
+			"exit": [[1, 1], [2, 1], [3, 1], [4, 1]],
+		},
+	}
+	var s33 := SimState.from_map(def33, db33.units, db33.enemies, db33.weapons, db33.attacks)
+	t.eq(s33.phase, "victory", "exit без extraction считается зоной эвакуации")
+
+	t.begin("extraction/not_all")
+	var def34 := {
+		"id": "ex2", "seed": 1, "size": [6, 4],
+		"terrain": ["######", "#....#", "#....#", "######"],
+		"markers": {
+			"player_start": [[1, 1], [2, 1], [3, 1], [4, 2]],
+			"enemy_spawns": [[5, 2]],
+			"enemy_kinds": ["large_cockroach"],
+			"exit": [[1, 1], [2, 1], [3, 1], [4, 1]],
+		},
+	}
+	var s34 := SimState.from_map(def34, db33.units, db33.enemies, db33.weapons, db33.attacks)
+	t.eq(s34.phase, "combat", "победа только когда на выходе все живые")

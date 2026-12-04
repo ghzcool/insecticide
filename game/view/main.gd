@@ -810,6 +810,26 @@ func _handle_click(cell: Vector2i) -> void:
 		return
 
 	if target != "" and target != u.id:
+		if pending == "secondary":
+			if state.can_attack(u.id, target, "secondary"):
+				state.attack(u.id, target, "secondary")
+				pending = ""
+				_settle_turn()
+				hud.refresh()
+				_refresh_highlights()
+			else:
+				hud.add_log("Цель вне зоны или действие недоступно")
+			return
+		if pending == "primary":
+			if state.can_attack(u.id, target, "primary"):
+				state.attack(u.id, target, "primary")
+				pending = ""
+				_settle_turn()
+				hud.refresh()
+				_refresh_highlights()
+			else:
+				hud.add_log("Цель вне зоны или действие недоступно")
+			return
 		if not state.can_attack(u.id, target, "primary") and state.can_shoot_again(u.id):
 			if not state.shoot_again(u.id, target).is_empty():
 				_settle_turn()

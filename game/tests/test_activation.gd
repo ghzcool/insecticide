@@ -158,3 +158,28 @@ func run(t) -> void:
 	s13.run_enemy_turn(true)
 	t.eq(e13.cell, was, "спящий враг пропускает ход")
 	t.eq(bool(e13.active), false, "и остаётся спящим, если никого не видит и не слышит")
+
+	t.begin("activation/path_pass")
+	var db32 := _db()
+	var def32 := {
+		"id": "pass", "seed": 2, "size": [25, 5],
+		"terrain": [
+			"#########################",
+			"#.......................#",
+			"#.......................#",
+			"#.......................#",
+			"#########################",
+		],
+		"markers": {
+			"player_start": [[1, 1], [1, 2], [1, 3], [2, 3]],
+			"enemy_spawns": [[12, 2]],
+			"enemy_kinds": ["large_test"],
+		},
+	}
+	var s32 := SimState.from_map(def32, db32.units, db32.enemies, db32.weapons, db32.attacks)
+	var e32: Dictionary = s32.units["enemy_0"]
+	t.eq(bool(e32.active), false, "до пробега враг спит")
+	var p32: Dictionary = s32.units["heavy"]
+	p32.move_left = 30
+	t.eq(s32.move_unit("heavy", Vector2i(23, 3)), true, "боец пробежал мимо")
+	t.eq(bool(e32.active), true, "враг заметил отряд по пути, хотя конец хода вне зрения")
