@@ -1,0 +1,22 @@
+# Единые переводы строк: исходники — LF, Windows-скрипты — CRLF.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+
+# Бинарные файлы не трогаем.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.ttf binary
+*.otf binary

@@ -1,5 +1,7 @@
 # INSECTICIDE
 
+![tests](https://github.com/ghzcool/insecticide/actions/workflows/tests.yml/badge.svg)
+
 Пошаговый изометрический тактический шутер на Godot 4.7.2. Отряд из четырёх бойцов высаживается на научную станцию, потерявшую связь, зачищает её от гигантских насекомых, собирает лут и уходит через зону эвакуации. Есть редактор уровней и короткая кампания из двух карт.
 
 ## Что уже работает
@@ -65,3 +67,5 @@ out/     скриншоты и логи
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest            # ходы врагов
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest=sp-1       # тот же прогон на своей карте
 ```
+
+На каждый push GitHub Actions (`.github/workflows/tests.yml`) проверяет данные `python tools/validate_data.py` и прогоняет `run_tests.gd` на Linux-сборке Godot 4.7.2.
