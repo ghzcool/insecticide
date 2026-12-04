@@ -9,6 +9,7 @@
 | Сетка и движение | готово | тесты grid/pathfinder, `--selftest move` |
 | Бой | готово | 215 проверок combat, `--selftest attack` |
 | Выбор оружия | готово | клик по слоту фиксирует ствол; без выбора — основное, затем дополнительное; второй выстрел SMG работает и при выбранном основном слоте |
+| Дальность оружия | готово | максимум одной кости урона: 1d4 — 4, 1d6/2d6/3d6 — 6, 1d8 — 8, 1d10 — 10; ближний бой и аптечка — 1; дальность показана в слоте |
 | Трупы | готово | клетка с телом проходима: можно встать, пройти и целиться дальше |
 | Кубики и журнал | готово | `--selftest dice_log` |
 | Экономика хода | готово | тесты test_actions (рывок, отмена, подготовка, конец хода); ход завершается сам, когда кончились движение и оба действия |
@@ -27,7 +28,7 @@
 ## Как проверять
 
 ```powershell
-.\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd   # 378 checks
+.\tools\godot\godot_console.exe --headless --path game --script res://tests/run_tests.gd   # 386 checks
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --selftest
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest
 .\tools\godot\godot_console.exe --path game res://view/models_preview.tscn   # витрина 3D

@@ -18,6 +18,7 @@ func _weapons_db() -> Dictionary:
 		"shotgun": {"id": "shotgun", "damage": "2d6", "range": "ranged", "properties": ["distance_penalty"]},
 		"sniper_rifle": {"id": "sniper_rifle", "damage": "1d10", "range": "ranged", "properties": []},
 		"pistol": {"id": "pistol", "damage": "1d4", "range": "ranged", "properties": []},
+		"machete": {"id": "machete", "damage": "2d6", "range": "melee", "properties": []},
 		"medical_kit": {"id": "medical_kit", "damage": null, "range": "self", "properties": ["heal"], "heal": "1d4"},
 	}
 
@@ -100,6 +101,20 @@ func run(t) -> void:
 	var s3 := _state(5, [6, 4])
 	s3.units["heavy"].cell = Vector2i(2, 4)
 	t.eq(s3.can_attack("heavy", "enemy_0"), true, "дальняя атака доступна")
+
+	t.begin("combat/range_by_die")
+	var sr := _state(5, [6, 4])
+	sr.units["heavy"].cell = Vector2i(2, 4)
+	t.eq(sr.attack_range(sr.units["heavy"], "secondary"), 4, "пистолет 1d4 стреляет на 4 клетки")
+	t.eq(sr.can_attack("heavy", "enemy_0", "secondary"), true, "на 4 клетках пистолет достаёт")
+	sr.units["heavy"].cell = Vector2i(1, 4)
+	t.eq(sr.can_attack("heavy", "enemy_0", "secondary"), false, "на 5 клетках пистолет не достаёт")
+	t.eq(sr.attack_range(sr.units["heavy"], "primary"), 6, "дробовик 2d6 — 6 клеток, а не 12")
+	t.eq(sr.attack_range(sr.units["officer"], "primary"), 8, "винтовка 1d8 — 8 клеток")
+	t.eq(sr.attack_range(sr.units["sniper"], "primary"), 10, "снайперка 1d10 — 10 клеток")
+	sr.units["officer"].primary = "machete"
+	t.eq(sr.attack_range(sr.units["officer"], "primary"), 1, "мачете бьёт только на соседнюю клетку")
+	t.eq(sr.attack_range(sr.units["medic"], "secondary"), 1, "аптечка — только на себя")
 
 	t.begin("combat/wall_blocks")
 	var s4 := _state(5, [6, 4])

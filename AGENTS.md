@@ -35,7 +35,7 @@ game/                 проект Godot
     editor.gd         редактор уровней
     model_library.gd  загрузка GLB-моделей слотов + процедурные заглушки
     models_preview.gd витрина всех 3D-слотов (сцена models_preview.tscn)
-  tests/              run_tests.gd + test_*.gd (378 проверок)
+  tests/              run_tests.gd + test_*.gd (386 проверок)
   tools/
     sim_battle.gd     автопрогон боя (ИИ за игроков)
     export_blockouts.gd  разовая генерация GLB-заглушек из примитивов

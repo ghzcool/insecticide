@@ -34,6 +34,11 @@ static func max_value(expr: String) -> int:
 	return int(p.count) * int(p.sides) + int(p.modifier)
 
 
+## Максимум одной кости: для "2d6" это 6, для "1d10+2" — 10.
+static func max_face(expr: String) -> int:
+	return int(parse(expr).sides)
+
+
 static func distribution(expr: String) -> Array:
 	var p := parse(expr)
 	var dist: Array = [1.0]

@@ -787,10 +787,16 @@ func weapon_of(unit: Dictionary, slot: String = "primary") -> Dictionary:
 
 func attack_range(unit: Dictionary, slot: String = "primary") -> int:
 	var w := weapon_of(unit, slot)
+	if w.is_empty():
+		return 1
 	var r := str(w.get("range", "ranged"))
 	if r == "melee" or r == "self":
 		return 1
-	return 10
+	var dmg: Variant = w.get("damage", null)
+	if dmg == null or str(dmg) == "":
+		return 1
+	# Дальность = максимум одной кости: пистолет 1d4 → 4, дробовик 2d6 → 6.
+	return maxi(1, Dice.max_face(str(dmg)))
 
 
 func can_attack(attacker_id: String, target_id: String, slot: String = "primary") -> bool:

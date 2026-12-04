@@ -641,9 +641,9 @@ func refresh() -> void:
 	hp_bar.max_value = maxf(1, float(u.get("max_hp", 1)))
 	hp_bar.value = float(u.get("hp", 0))
 
-	_fill_slot(slot_primary, state.weapon_of(u, "primary"), "Основное", not state.can_use_primary(u))
+	_fill_slot(slot_primary, state.weapon_of(u, "primary"), "Основное", not state.can_use_primary(u), state.attack_range(u, "primary"))
 	slot_primary.modulate = Color(0.55, 0.55, 0.55, 1.0) if not state.can_use_primary(u) else Color.WHITE
-	_fill_slot(slot_secondary, state.weapon_of(u, "secondary"), "Дополнительное", u.get("secondary_used", false))
+	_fill_slot(slot_secondary, state.weapon_of(u, "secondary"), "Дополнительное", u.get("secondary_used", false), state.attack_range(u, "secondary"))
 
 	btn_crouch.text = "▲" if u.get("crouched", false) else "▼"
 	btn_crouch.tooltip_text = "Встать (действие)" if u.get("crouched", false) else "Присесть (действие)"
@@ -736,7 +736,7 @@ func set_pending(mode: String) -> void:
 		box.add_theme_stylebox_override("panel", sb)
 
 
-func _fill_slot(box: SlotBox, w: Dictionary, caption: String, used: bool) -> void:
+func _fill_slot(box: SlotBox, w: Dictionary, caption: String, used: bool, reach: int = -1) -> void:
 	for c in box.get_children():
 		c.queue_free()
 	var holder := Control.new()
@@ -751,7 +751,10 @@ func _fill_slot(box: SlotBox, w: Dictionary, caption: String, used: bool) -> voi
 	nm.position = Vector2(66, 4)
 	holder.add_child(nm)
 	var dmg := str(w.get("damage", ""))
-	var sub := caption + (" · " + dmg if dmg != "" and dmg != "<null>" else "") + (" · использовано" if used else "")
+	var sub := caption + (" · " + dmg if dmg != "" and dmg != "<null>" else "")
+	if reach > 0:
+		sub += " · %d кл." % reach
+	sub += " · использовано" if used else ""
 	var sub_label := _label(sub, 10, C_MUTED)
 	sub_label.position = Vector2(66, 30)
 	holder.add_child(sub_label)
