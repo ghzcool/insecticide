@@ -77,6 +77,9 @@ Figma (настольный оригинал) → `data/*.json` → `docs/01-gdd
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --turntest=sp-1
 
+# повтор раунда: игроки идут и стреляют, затем проигрывается запись
+.\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --replaytest
+
 # камера: зум к курсору и панорама
 .\tools\godot\godot_console.exe --path game --resolution 1600x900 -- --cameratest
 

@@ -299,6 +299,11 @@ func sync_activity(s: SimState) -> void:
 			_dim_unit(units[id], not u.get("active", true))
 
 
+func set_unit_active(id: String, active: bool) -> void:
+	if units.has(id):
+		_dim_unit(units[id], not active)
+
+
 func set_selected(unit_id: String) -> void:
 	for id in units:
 		var ring: MeshInstance3D = units[id].get_child(units[id].get_child_count() - 1)
