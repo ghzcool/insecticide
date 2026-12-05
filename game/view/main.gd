@@ -29,14 +29,16 @@ var last_path: Dictionary = {}
 var crate_cell := Vector2i(-1, -1)
 var paint_drag := false
 var erase_drag := false
-var replay_round := -1
-var replay_start: Dictionary = {}
-var replay_events: Array = []
-var last_replay: Dictionary = {}
-var replaying := false
-var replay_done := true
 var replay_ui: CanvasLayer
 var replay_label: Label
+var battle_start: Dictionary = {}
+var battle_events: Array = []
+var battle_ready := false
+var result_won := true
+var result_detail := ""
+var result_has_next := false
+var replaying := false
+var replay_done := true
 
 
 func _ready() -> void:
@@ -101,7 +103,7 @@ func _connect_hud() -> void:
 		_update_hover(get_viewport().get_mouse_position()))
 	hud.crouch_pressed.connect(_on_crouch)
 	hud.end_turn_pressed.connect(_on_end_turn)
-	hud.replay_pressed.connect(func(): _play_last_round())
+	hud.replay_pressed.connect(func(): _play_battle_replay())
 	hud.restart_pressed.connect(func(): _start_map(map_id))
 	hud.shoot_again_pressed.connect(func():
 		var u := state.current_unit()
@@ -261,7 +263,7 @@ func _start_map(id: String) -> void:
 	hud.add_log("Область: %s" % id)
 	_connect_state()
 	_focus_camera()
-	_replay_reset()
+	_battle_replay_reset()
 	_on_turn_changed(state.current_unit().get("id", ""))
 
 
@@ -297,8 +299,7 @@ func _load_saved() -> void:
 	world.build(state)
 	hud.setup(state)
 	hud.add_log("Игра загружена")
-	_replay_reset()
-	_replay_begin_round()
+	_battle_replay_reset()
 	_focus_camera()
 	_refresh_highlights()
 	paused = false
@@ -344,14 +345,8 @@ func _update_camera() -> void:
 # ---------- battle events ----------
 
 func _on_turn_changed(unit_id: String) -> void:
-	if replay_round < 0:
-		_replay_begin_round()
-	elif state.turn_count != replay_round:
-		_replay_finish_round()
-		_replay_begin_round()
 	world.set_selected(unit_id)
 	hud.refresh()
-	_sync_replay_button()
 	pending = ""
 	_refresh_highlights()
 
@@ -360,14 +355,14 @@ func _on_unit_moved(unit_id: String, path: Array) -> void:
 	if path.is_empty():
 		return
 	last_path[unit_id] = path
-	if not replaying and not replay_start.is_empty():
-		replay_events.append({"type": "move", "id": unit_id, "path": path.duplicate()})
+	if not replaying and not battle_start.is_empty():
+		battle_events.append({"type": "move", "id": unit_id, "path": path.duplicate()})
 	_play("step", -20.0, randf_range(0.95, 1.05))
 
 
 func _on_attacked(attacker_id: String, target_id: String, result: Dictionary) -> void:
-	if not replaying and not replay_start.is_empty():
-		replay_events.append({
+	if not replaying and not battle_start.is_empty():
+		battle_events.append({
 			"type": "attack", "a": attacker_id, "t": target_id,
 			"dmg": int(result.get("damage", 0)), "heal": bool(result.get("heal", false)),
 		})
@@ -389,14 +384,14 @@ func _on_attacked(attacker_id: String, target_id: String, result: Dictionary) ->
 
 func _on_unit_spawned(unit_id: String) -> void:
 	if state.units.has(unit_id):
-		if not replaying and not replay_start.is_empty():
-			replay_events.append({"type": "spawn", "id": unit_id, "cell": state.units[unit_id].cell})
+		if not replaying and not battle_start.is_empty():
+			battle_events.append({"type": "spawn", "id": unit_id, "cell": state.units[unit_id].cell})
 		world.add_unit_view(unit_id, state.units[unit_id])
 
 
 func _on_unit_died(unit_id: String) -> void:
-	if not replaying and not replay_start.is_empty():
-		replay_events.append({"type": "death", "id": unit_id})
+	if not replaying and not battle_start.is_empty():
+		battle_events.append({"type": "death", "id": unit_id})
 	world.set_dying(unit_id, true)
 	_play("death", -7.0)
 
@@ -404,28 +399,21 @@ func _on_unit_died(unit_id: String) -> void:
 func _on_battle_over(won: bool) -> void:
 	var enemies := state.alive_units("enemy").size()
 	var alive := state.alive_units("player").size()
-	var has_next := won and Game.next_map_id() != ""
-	hud.show_result(won, "Врагов осталось: %d · бойцов в строю: %d\nРаундов: %d" % [enemies, alive, state.turn_count], has_next)
+	result_won = won
+	result_has_next = won and Game.next_map_id() != ""
+	result_detail = "Врагов осталось: %d · бойцов в строю: %d\nРаундов: %d" % [enemies, alive, state.turn_count]
+	battle_ready = battle_events.size() > 0
+	hud.show_result(won, result_detail, result_has_next, battle_ready)
 
 
-# ---------- повтор раунда ----------
+# ---------- повтор боя ----------
 
-func _replay_reset() -> void:
-	replay_round = -1
-	replay_start.clear()
-	replay_events.clear()
-	last_replay.clear()
+func _battle_replay_reset() -> void:
+	battle_start = _snapshot_units()
+	battle_events.clear()
+	battle_ready = false
 	replaying = false
 	replay_done = true
-	if hud != null:
-		hud.set_replay_available(false)
-		hud.set_replay_active(false)
-
-
-func _replay_begin_round() -> void:
-	replay_round = state.turn_count
-	replay_start = _snapshot_units()
-	replay_events.clear()
 
 
 func _snapshot_units() -> Dictionary:
@@ -441,42 +429,15 @@ func _snapshot_units() -> Dictionary:
 	return out
 
 
-func _replay_finish_round() -> void:
-	if replay_start.is_empty():
-		return
-	if replay_events.is_empty():
-		last_replay = {}
-		hud.set_replay_available(false)
-		return
-	last_replay = {
-		"round": replay_round,
-		"start": replay_start.duplicate(true),
-		"events": replay_events.duplicate(true),
-	}
-	hud.set_replay_available(true)
-
-
-func _sync_replay_button() -> void:
-	if hud == null or state == null:
-		return
-	var can: bool = not last_replay.is_empty() and not busy and not replaying \
-		and state.phase == "combat" and state.current_unit().get("team", "") == "player"
-	hud.set_replay_available(can)
-
-
-func _play_last_round(step_time: float = 0.11) -> void:
-	if replaying or busy or last_replay.is_empty():
-		return
-	if state == null or state.current_unit().get("team", "") != "player":
+func _play_battle_replay(step_time: float = 0.07) -> void:
+	if replaying or busy or not battle_ready:
 		return
 	replaying = true
 	replay_done = false
-	hud.set_replay_active(true)
-	var rec: Dictionary = last_replay
-	var start: Dictionary = rec.get("start", {})
-	var events: Array = rec.get("events", [])
+	var start: Dictionary = battle_start
+	var events: Array = battle_events
 	hud.visible = false
-	replay_label.text = "ПОВТОР РАУНДА %d" % int(rec.get("round", 1))
+	replay_label.text = "ПОВТОР БОЯ"
 	replay_ui.visible = true
 	world.clear_path()
 	world.clear_highlights()
@@ -506,13 +467,12 @@ func _play_last_round(step_time: float = 0.11) -> void:
 				var a := str(ev.get("a", ""))
 				var t := str(ev.get("t", ""))
 				var dmg := int(ev.get("dmg", 0))
+				world.play_unit_anim(a, "attack")
 				if bool(ev.get("heal", false)):
-					world.play_unit_anim(a, "attack")
 					_play("heal", -8.0)
 					_float_text(t, "+%d" % absi(dmg), Color("6fbf8f"))
 					world.set_dying(t, false)
 				else:
-					world.play_unit_anim(a, "attack")
 					_play("hit", -10.0, randf_range(0.9, 1.1))
 					_float_text(t, "-%d" % dmg, Color("d64533"))
 				await get_tree().create_timer(step_time * 3.0).timeout
@@ -537,12 +497,8 @@ func _play_last_round(step_time: float = 0.11) -> void:
 	last_path.clear()
 	hud.visible = true
 	replay_ui.visible = false
-	hud.set_replay_active(false)
 	replaying = false
-	hud.refresh()
-	_sync_replay_button()
-	_refresh_highlights()
-	world.set_selected(state.current_unit().get("id", ""))
+	hud.show_result(result_won, result_detail, result_has_next, battle_ready)
 	replay_done = true
 
 
@@ -640,7 +596,6 @@ func _on_end_turn() -> void:
 	await _run_enemies_if_needed()
 	busy = false
 	hud.refresh()
-	_sync_replay_button()
 	_refresh_highlights()
 
 
@@ -1384,7 +1339,8 @@ func _maybe_screenshot() -> void:
 					state.units[id].primary_used = true
 					state.units[id].secondary_used = true
 			await _on_end_turn()
-			var btn_ok: bool = hud.replay_available and not hud.btn_replay.disabled
+			_on_battle_over(true)
+			var btn_ok: bool = hud.replay_btn.visible
 			var shot := ""
 			var live_shot := ""
 			for arg in OS.get_cmdline_user_args():
@@ -1397,9 +1353,9 @@ func _maybe_screenshot() -> void:
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png(shot)
 				print("replay shot -> ", shot)
-			var ev_count: int = int(last_replay.get("events", []).size())
+			var ev_count: int = battle_events.size()
 			if ev_count > 0 and live_shot != "":
-				_play_last_round(0.12)
+				_play_battle_replay(0.12)
 				await get_tree().create_timer(0.8).timeout
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png(live_shot)
@@ -1410,16 +1366,15 @@ func _maybe_screenshot() -> void:
 					await get_tree().create_timer(0.03).timeout
 					guard += 1
 			elif ev_count > 0:
-				await _play_last_round(0.01)
-			var ok := btn_ok and hud.replay_available and not hud.btn_replay.disabled
+				await _play_battle_replay(0.01)
+			var ok := btn_ok and hud.replay_btn.visible
 			for id in state.units:
 				var node := world.unit_node(id)
 				var want := world.cell_pos(state.units[id].cell)
 				if node != null and Vector2(node.position.x, node.position.z).distance_to(Vector2(want.x, want.z)) > 0.01:
 					print("DBG pos ", id, " at ", node.position, " want ", want)
 					ok = false
-			print("REPLAYTEST map=%s ok=%s events=%d round=%s" % [
-				map_id, str(ok), ev_count, str(last_replay.get("round", -1))])
+			print("REPLAYTEST map=%s ok=%s events=%d" % [map_id, str(ok), ev_count])
 			_quit(0 if ok and ev_count > 0 else 2)
 		elif a == "--cameratest":
 			await _cameratest()

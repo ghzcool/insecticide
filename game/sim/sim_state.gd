@@ -10,6 +10,11 @@ signal attacked(attacker_id: String, target_id: String, result: Dictionary)
 signal unit_died(unit_id: String)
 signal logged(text: String)
 signal battle_over(player_won: bool)
+
+## Средний враг просыпается в радиусе 4 клеток сквозь стены (360°) или видит
+## отряд в радиусе 10 клеток по прямой видимости.
+const WAKE_RADIUS := 4
+const SIGHT_RADIUS := 10
 signal inventory_changed(unit_id: String)
 signal unit_spawned(unit_id: String)
 
@@ -554,7 +559,8 @@ func _activate_by_sight() -> void:
 			continue
 		for pid in alive_units("player"):
 			var pl: Dictionary = units[pid]
-			if Combat.distance(e.cell, pl.cell) <= 10 and LineOfSight.visible(grid, e.cell, pl.cell):
+			var d := Combat.distance(e.cell, pl.cell)
+			if d <= WAKE_RADIUS or (d <= SIGHT_RADIUS and LineOfSight.visible(grid, e.cell, pl.cell)):
 				e.active = true
 				logged.emit("%s замечает отряд" % e.name)
 				break
@@ -568,7 +574,8 @@ func _activate_by_path(player: Dictionary, path: Array[Vector2i]) -> void:
 		if e.get("team", "") != "enemy" or e.get("active", true) or e.hp <= 0:
 			continue
 		for c in path:
-			if Combat.distance(e.cell, c) <= 10 and LineOfSight.visible(grid, e.cell, c):
+			var d := Combat.distance(e.cell, c)
+			if d <= WAKE_RADIUS or (d <= SIGHT_RADIUS and LineOfSight.visible(grid, e.cell, c)):
 				e.active = true
 				logged.emit("%s замечает отряд" % e.name)
 				break

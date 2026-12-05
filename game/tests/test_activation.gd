@@ -183,3 +183,27 @@ func run(t) -> void:
 	p32.move_left = 30
 	t.eq(s32.move_unit("heavy", Vector2i(23, 3)), true, "боец пробежал мимо")
 	t.eq(bool(e32.active), true, "враг заметил отряд по пути, хотя конец хода вне зрения")
+
+	t.begin("activation/sight_5")
+	var s14 := _state()
+	var e14: Dictionary = s14.units["enemy_0"]
+	e14.active = false
+	s14.units["officer"].cell = Vector2i(8, 1)
+	s14._activate_by_sight()
+	t.eq(bool(e14.active), true, "на 5 клетках по прямой видимости враг просыпается")
+
+	t.begin("activation/wake_wall_4")
+	var s15 := _state("large_test", 10)
+	var e15: Dictionary = s15.units["enemy_0"]
+	e15.active = false
+	s15.units["officer"].cell = Vector2i(9, 1)
+	s15._activate_by_sight()
+	t.eq(bool(e15.active), true, "в радиусе 4 клеток стена не мешает")
+
+	t.begin("activation/wall_5")
+	var s16 := _state("large_test", 10)
+	var e16: Dictionary = s16.units["enemy_0"]
+	e16.active = false
+	s16.units["officer"].cell = Vector2i(8, 1)
+	s16._activate_by_sight()
+	t.eq(bool(e16.active), false, "на 5 клетках стена всё ещё закрывает обзор")

@@ -84,8 +84,6 @@ var btn_crouch: Button
 var btn_dash: Button
 var btn_inv: Button
 var btn_end: Button
-var btn_replay: Button
-var replay_available := false
 var btn_again: Button
 var btn_menu: Button
 var item_row: HBoxContainer
@@ -102,6 +100,7 @@ var overlay: Control
 var overlay_title: Label
 var overlay_text: Label
 var next_btn: Button
+var replay_btn: Button
 
 var unit_rows: Dictionary = {}
 var log_lines: Array[String] = []
@@ -386,10 +385,6 @@ func _build_bottom_card(root: Control) -> void:
 	btn_end = _icon_button("⏭", "Конец хода (Пробел)", Color("d8b06a"))
 	btn_end.pressed.connect(func(): end_turn_pressed.emit())
 	row2.add_child(btn_end)
-	btn_replay = _icon_button("↺", "Повторить прошлый раунд", Color("8fb3c7"))
-	btn_replay.pressed.connect(func(): replay_pressed.emit())
-	btn_replay.disabled = true
-	row2.add_child(btn_replay)
 
 
 func _build_inventory(root: Control) -> void:
@@ -607,6 +602,10 @@ func _build_overlay(root: Control) -> void:
 	next_btn.pressed.connect(func(): next_pressed.emit())
 	next_btn.visible = false
 	v.add_child(next_btn)
+	replay_btn = _button("Повторить бой", Color("8fb3c7"), 320, 44)
+	replay_btn.pressed.connect(func(): replay_pressed.emit())
+	replay_btn.visible = false
+	v.add_child(replay_btn)
 	var again := _button("Сыграть ещё раз", C_AMBER, 320, 44)
 	again.pressed.connect(func(): restart_pressed.emit())
 	v.add_child(again)
@@ -659,8 +658,6 @@ func refresh() -> void:
 	btn_dash.text = "↺" if state.dash_active else "»"
 	btn_dash.tooltip_text = "Отменить рывок" if state.dash_active else "Рывок: +3 шага (нельзя в приседе)"
 	btn_end.disabled = false
-	if btn_replay != null:
-		btn_replay.disabled = not replay_available
 	btn_inv.disabled = not is_player
 
 
@@ -743,20 +740,6 @@ func set_pending(mode: String) -> void:
 		sb.set_corner_radius_all(5)
 		sb.set_content_margin_all(6)
 		box.add_theme_stylebox_override("panel", sb)
-
-
-func set_replay_available(v: bool) -> void:
-	replay_available = v
-	if btn_replay != null:
-		btn_replay.disabled = not v
-
-
-func set_replay_active(v: bool) -> void:
-	if btn_replay == null:
-		return
-	btn_replay.text = "■" if v else "↺"
-	btn_replay.tooltip_text = "Остановить повтор" if v else "Повторить прошлый раунд"
-	btn_replay.disabled = v or not replay_available
 
 
 func _fill_slot(box: SlotBox, w: Dictionary, caption: String, used: bool, reach: int = -1) -> void:
@@ -878,10 +861,12 @@ func inventory_visible() -> bool:
 	return inv_modal != null and inv_modal.visible
 
 
-func show_result(won: bool, detail: String = "", has_next: bool = false) -> void:
+func show_result(won: bool, detail: String = "", has_next: bool = false, has_replay: bool = false) -> void:
 	overlay.visible = true
 	if next_btn:
 		next_btn.visible = has_next
+	if replay_btn:
+		replay_btn.visible = has_replay
 	overlay_title.text = "СТАНЦИЯ ЗАЧИЩЕНА" if won else "ОТРЯД ПОГИБ"
 	overlay_title.add_theme_color_override("font_color", C_AMBER if won else C_RED)
 	overlay_text.text = detail
