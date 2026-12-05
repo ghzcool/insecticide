@@ -94,6 +94,11 @@ func build(s: SimState) -> void:
 			_add_prop(cell, str(grid.props[cell]), int(grid.props_rot.get(cell, 0)))
 	for id in s.units:
 		_add_unit(id, s.units[id])
+		var u: Dictionary = s.units[id]
+		if u.get("dying", false):
+			set_dying(id, true)
+		if u.get("crouched", false):
+			set_crouch(id, true)
 
 
 func clear() -> void:

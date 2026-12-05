@@ -34,6 +34,7 @@ var replay_start: Dictionary = {}
 var replay_events: Array = []
 var last_replay: Dictionary = {}
 var replaying := false
+var replay_done := true
 var replay_ui: CanvasLayer
 var replay_label: Label
 
@@ -415,6 +416,7 @@ func _replay_reset() -> void:
 	replay_events.clear()
 	last_replay.clear()
 	replaying = false
+	replay_done = true
 	if hud != null:
 		hud.set_replay_available(false)
 		hud.set_replay_active(false)
@@ -468,6 +470,7 @@ func _play_last_round(step_time: float = 0.11) -> void:
 	if state == null or state.current_unit().get("team", "") != "player":
 		return
 	replaying = true
+	replay_done = false
 	hud.set_replay_active(true)
 	var rec: Dictionary = last_replay
 	var start: Dictionary = rec.get("start", {})
@@ -540,6 +543,7 @@ func _play_last_round(step_time: float = 0.11) -> void:
 	_sync_replay_button()
 	_refresh_highlights()
 	world.set_selected(state.current_unit().get("id", ""))
+	replay_done = true
 
 
 func _stop_replay() -> void:
@@ -1365,7 +1369,12 @@ func _maybe_screenshot() -> void:
 			if state.attacked.is_connected(attack_cb):
 				state.attacked.disconnect(attack_cb)
 			_quit(0 if state.phase == "combat" else 2)
-		elif a == "--replaytest":
+		elif a == "--replaytest" or a.begins_with("--replaytest="):
+			var test_map := ""
+			if a.begins_with("--replaytest="):
+				test_map = a.substr(13)
+			if test_map != "" and ContentDB.maps.has(test_map):
+				_start_map(test_map)
 			for i in 5:
 				await get_tree().process_frame
 			_walktest_players()
@@ -1377,24 +1386,40 @@ func _maybe_screenshot() -> void:
 			await _on_end_turn()
 			var btn_ok: bool = hud.replay_available and not hud.btn_replay.disabled
 			var shot := ""
+			var live_shot := ""
 			for arg in OS.get_cmdline_user_args():
 				if arg.begins_with("--replay-shot="):
-					shot = arg.substr(14)
+					shot = arg.trim_prefix("--replay-shot=")
+				elif arg.begins_with("--replay-live-shot="):
+					live_shot = arg.trim_prefix("--replay-live-shot=")
 			if shot != "":
 				await get_tree().process_frame
 				await RenderingServer.frame_post_draw
 				get_viewport().get_texture().get_image().save_png(shot)
 				print("replay shot -> ", shot)
 			var ev_count: int = int(last_replay.get("events", []).size())
-			if ev_count > 0:
+			if ev_count > 0 and live_shot != "":
+				_play_last_round(0.12)
+				await get_tree().create_timer(0.8).timeout
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(live_shot)
+				print("replay live shot -> ", live_shot)
+				_stop_replay()
+				var guard := 0
+				while not replay_done and guard < 200:
+					await get_tree().create_timer(0.03).timeout
+					guard += 1
+			elif ev_count > 0:
 				await _play_last_round(0.01)
 			var ok := btn_ok and hud.replay_available and not hud.btn_replay.disabled
 			for id in state.units:
 				var node := world.unit_node(id)
-				if node != null and node.position.distance_to(world.cell_pos(state.units[id].cell)) > 0.01:
+				var want := world.cell_pos(state.units[id].cell)
+				if node != null and Vector2(node.position.x, node.position.z).distance_to(Vector2(want.x, want.z)) > 0.01:
+					print("DBG pos ", id, " at ", node.position, " want ", want)
 					ok = false
-			print("REPLAYTEST ok=%s events=%d round=%s" % [
-				str(ok), ev_count, str(last_replay.get("round", -1))])
+			print("REPLAYTEST map=%s ok=%s events=%d round=%s" % [
+				map_id, str(ok), ev_count, str(last_replay.get("round", -1))])
 			_quit(0 if ok and ev_count > 0 else 2)
 		elif a == "--cameratest":
 			await _cameratest()
